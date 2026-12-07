@@ -24,7 +24,8 @@ jobs:
       AGENTTRUST_EVIDENCE_DIR: test-results
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p test-results
+      - name: Prepare runner-owned evidence directories
+        run: mkdir -p test-results/https
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -42,7 +43,6 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: npm ci --ignore-scripts --no-audit --no-fund
         working-directory: apps/agenttrust-web
-      - run: mkdir -p test-results
       - name: Run the shared Linux acceptance pipeline
         run: python scripts/verify-linux.py
       - name: Build production API from the locked dependencies
@@ -54,8 +54,8 @@ jobs:
       - name: Save deployment logs and remove disposable containers
         if: always()
         run: |
+          trap 'docker compose -p agenttrust-ci -f deploy/agenttrust/smoke.compose.yaml down --volumes' EXIT
           docker compose -p agenttrust-ci -f deploy/agenttrust/smoke.compose.yaml logs > test-results/deployment.log 2>&1
-          docker compose -p agenttrust-ci -f deploy/agenttrust/smoke.compose.yaml down --volumes
       - name: Verify both HTTPS origins with real certificate validation
         run: |
           docker compose -p agenttrust-https -f deploy/agenttrust/https.compose.yaml --profile verify build
@@ -64,9 +64,9 @@ jobs:
       - name: Save HTTPS logs and clean disposable services
         if: always()
         run: |
+          trap 'docker compose -p agenttrust-https -f deploy/agenttrust/https.compose.yaml down --volumes' EXIT
           mkdir -p test-results/https
           docker compose -p agenttrust-https -f deploy/agenttrust/https.compose.yaml logs > test-results/https/services.log 2>&1
-          docker compose -p agenttrust-https -f deploy/agenttrust/https.compose.yaml down --volumes
       - name: Record versions and evidence inventory
         if: always()
         run: python scripts/record-evidence.py

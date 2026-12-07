@@ -61,6 +61,6 @@ different operation IDs.
 |---|---|
 | Public AgentTrust HTTPS website | PENDING — domain/hosting not supplied |
 | Public directory HTTPS website | PENDING — separate origin required |
-| Public source repository | PENDING — current folder has no Git metadata |
+| Public source repository | [shibaraven/agenttrust-recovery](https://github.com/shibaraven/agenttrust-recovery) |
 | Demo video | PENDING — use [DEMO_SCRIPT.md](DEMO_SCRIPT.md), record the verified deployment |
 | Real LLM run | PENDING — provider and authorized BYOK test needed |

@@ -1,5 +1,7 @@
 # AgentTrust Recovery
 
+[![AgentTrust acceptance](https://github.com/shibaraven/agenttrust-recovery/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shibaraven/agenttrust-recovery/actions/workflows/ci.yml)
+
 **Interrupted agent operations get a verifiable result or a definite termination.**
 An open agentic website for the Cognizant Open Agentic Web Challenge (MVP Profile 0.3).
 
@@ -163,7 +165,8 @@ both copies, generated contracts and dependency hashes.
 
 [Acceptance](docs/ACCEPTANCE.md) · [Deployment](docs/DEPLOYMENT.md) ·
 [English submission draft](docs/SUBMISSION.md) · [Two-minute storyboard](docs/DEMO_SCRIPT.md).
-Public hosting, a real-provider run, a video and public source links remain release steps.
+Source: [shibaraven/agenttrust-recovery](https://github.com/shibaraven/agenttrust-recovery).
+Public hosting, a real-provider run and the participant video remain release steps.
 
 ## License
 
