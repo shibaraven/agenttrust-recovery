@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agenttrust.example/contracts/1.1/propose-request.schema.json",
+  "title": "ProposeRequest (create_demo_order)",
+  "description": "SPEC v1.1 §5. Backend full schema. tenant, origin, price and policy are decided by the server.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["operation_id", "proposal_revision", "action", "arguments"],
+  "properties": {
+    "operation_id": {"type": "string", "format": "uuid"},
+    "proposal_revision": {"type": "integer", "const": 1},
+    "action": {"type": "string", "const": "create_demo_order"},
+    "arguments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item_id", "quantity"],
+      "properties": {
+        "item_id": {"type": "string", "pattern": "^[A-Z0-9-]{1,40}$"},
+        "quantity": {"type": "integer", "minimum": 1, "maximum": 100}
+      }
+    }
+  }
+}

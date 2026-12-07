@@ -1,0 +1,16 @@
+# AgentTrust API (FastAPI). Build context: repository root.
+FROM python:3.13-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app/packages/operation-core:/app/services/agenttrust-api
+WORKDIR /app
+COPY services/agenttrust-api/requirements.lock /app/requirements.lock
+RUN pip install --no-cache-dir -r /app/requirements.lock
+COPY packages/contracts /app/packages/contracts
+COPY packages/operation-core /app/packages/operation-core
+COPY services/agenttrust-api /app/services/agenttrust-api
+COPY apps/agenttrust-web/public/agents/agent-manifest.json /app/agent-manifest.json
+ENV AGENTTRUST_MANIFEST_PATH=/app/agent-manifest.json
+RUN useradd --system --uid 10001 agenttrust
+USER agenttrust
+EXPOSE 8710
+CMD ["python", "-m", "agenttrust_api"]

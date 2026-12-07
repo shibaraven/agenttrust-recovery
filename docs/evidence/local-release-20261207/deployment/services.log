@@ -1,0 +1,64 @@
+migrate-1  | ['001_core.sql', '002_seed_and_role.sql', '003_recovery_identity.sql']
+db-1       | The files belonging to this database system will be owned by user "postgres".
+api-1      | INFO:     Started server process [1]
+db-1       | This user must also own the server process.
+db-1       | 
+db-1       | The database cluster will be initialized with locale "en_US.utf8".
+db-1       | The default database encoding has accordingly been set to "UTF8".
+api-1      | INFO:     Waiting for application startup.
+api-1      | INFO:     Application startup complete.
+api-1      | INFO:     Uvicorn running on http://0.0.0.0:8710 (Press CTRL+C to quit)
+api-1      | INFO:     127.0.0.1:40948 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:40964 - "GET /health/ready HTTP/1.1" 200 OK
+db-1       | The default text search configuration will be set to "english".
+db-1       | 
+db-1       | Data page checksums are disabled.
+db-1       | 
+db-1       | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+db-1       | creating subdirectories ... ok
+db-1       | selecting dynamic shared memory implementation ... posix
+db-1       | selecting default max_connections ... 100
+db-1       | selecting default shared_buffers ... 128MB
+db-1       | selecting default time zone ... Etc/UTC
+db-1       | creating configuration files ... ok
+db-1       | running bootstrap script ... ok
+db-1       | performing post-bootstrap initialization ... ok
+db-1       | initdb: warning: enabling "trust" authentication for local connections
+db-1       | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+db-1       | syncing data to disk ... ok
+db-1       | 
+db-1       | 
+db-1       | Success. You can now start the database server using:
+db-1       | 
+db-1       |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+db-1       | 
+db-1       | waiting for server to start....2026-12-07 05:34:10.138 UTC [62] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+db-1       | 2026-12-07 05:34:10.149 UTC [62] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1       | 2026-12-07 05:34:10.183 UTC [65] LOG:  database system was shut down at 2026-12-07 05:34:07 UTC
+db-1       | 2026-12-07 05:34:10.198 UTC [62] LOG:  database system is ready to accept connections
+db-1       |  done
+db-1       | server started
+db-1       | CREATE DATABASE
+db-1       | 
+db-1       | 
+db-1       | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+db-1       | 
+db-1       | waiting for server to shut down....2026-12-07 05:34:10.747 UTC [62] LOG:  received fast shutdown request
+db-1       | 2026-12-07 05:34:10.877 UTC [62] LOG:  aborting any active transactions
+db-1       | 2026-12-07 05:34:10.883 UTC [62] LOG:  background worker "logical replication launcher" (PID 68) exited with exit code 1
+db-1       | 2026-12-07 05:34:10.883 UTC [63] LOG:  shutting down
+db-1       | 2026-12-07 05:34:11.003 UTC [63] LOG:  checkpoint starting: shutdown immediate
+db-1       | .2026-12-07 05:34:11.933 UTC [82] FATAL:  the database system is shutting down
+db-1       | 2026-12-07 05:34:11.936 UTC [63] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.162 s, sync=0.712 s, total=1.053 s; sync files=301, longest=0.107 s, average=0.003 s; distance=4346 kB, estimate=4346 kB; lsn=0/1943060, redo lsn=0/1943060
+db-1       | 2026-12-07 05:34:11.941 UTC [62] LOG:  database system is shut down
+db-1       |  done
+db-1       | server stopped
+db-1       | 
+db-1       | PostgreSQL init process complete; ready for start up.
+db-1       | 
+db-1       | 2026-12-07 05:34:12.263 UTC [1] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+db-1       | 2026-12-07 05:34:12.268 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1       | 2026-12-07 05:34:12.269 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1       | 2026-12-07 05:34:12.289 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1       | 2026-12-07 05:34:12.325 UTC [86] LOG:  database system was shut down at 2026-12-07 05:34:11 UTC
+db-1       | 2026-12-07 05:34:12.349 UTC [1] LOG:  database system is ready to accept connections

@@ -1,0 +1,3 @@
+Copied unchanged from https://github.com/cognizant-ai-labs/agentic-web
+commit e648b7ec701aa0150bdbca7f5029135aa7d876b5 (2026-12-06), path skills/agentify-website
+MVP Profile 0.3. Do not edit; re-vendor with scripts/vendor-runtime.sh.

@@ -1,0 +1,36 @@
+Network: agenttrust_recovery
+Front agent: recovery_front
+Agents: 2
+  - recovery_front: 3108 instruction chars (+0 CRUSE context added by the runtime); tools: [receipt_verifier, http://localhost:8701/consumables_directory]
+  - receipt_verifier: 2268 instruction chars (+0 CRUSE context added by the runtime); tools: []
+Website tools from actions.agentTools: website_order_preview, website_operation_list, website_operation_status, website_operation_propose, website_operation_approve_commit, website_operation_void
+  On this site's page, an agent gets the ones the page registers as local-only. Called from another site, it gets none, because no bridge shares actions.
+Bridge: bridge/action-bridge.html (shares no actions)
+Partner tools: consumables_directory -> http://localhost:8701/consumables_directory ("Consumables Directory (public reference site)")
+  Before hosting: http://localhost:8701/consumables_directory works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the "How to work" line if the build then warns about it.
+WARNING: No "cruse" block. The render_cruse tool and generative UI context will be off.
+WARNING: partner_rules differs from templates/network.hocon. Copy it unchanged, with website_<read_action> replaced by the read action that gives the partner's link.
+WARNING: recovery_front: calls a partner, but its instructions lack {partner_rules}. Keep the template's partner rules.
+OK: these files are up to date:
+  - C:\Users\raven\Documents\黑客松任務\AgentTrust\agenttrust\apps\agenttrust-web\public\agents\agenttrust_recovery.network.json
+  - C:\Users\raven\Documents\黑客松任務\AgentTrust\agenttrust\apps\agenttrust-web\public\agents\agent-mcp.json
+  - C:\Users\raven\Documents\黑客松任務\AgentTrust\agenttrust\apps\agenttrust-web\public\agents\.well-known\nsdeploy.json
+  - C:\Users\raven\Documents\黑客松任務\AgentTrust\agenttrust\apps\agenttrust-web\public\agents\.well-known\nsdeploy-agent.json
+  - C:\Users\raven\Documents\黑客松任務\AgentTrust\agenttrust\apps\agenttrust-web\public\agents\bridge\action-bridge.html
+  - C:\Users\raven\Documents\黑客松任務\AgentTrust\agenttrust\apps\agenttrust-web\public\agents\bridge\agent-manifest.json
+Network: consumables_directory
+Front agent: directory_guide
+Agents: 1
+  - directory_guide: 553 instruction chars (+0 CRUSE context added by the runtime); tools: []
+Website tools from actions.agentTools: website_get_reference
+  On this site's page, an agent gets the ones the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+WARNING: No "cruse" block. The render_cruse tool and generative UI context will be off.
+OK: these files are up to date:
+  - C:\Users\raven\Documents\黑客松任務\AgentTrust\agenttrust\apps\agenttrust-peer\site\consumables_directory.network.json
+  - C:\Users\raven\Documents\黑客松任務\AgentTrust\agenttrust\apps\agenttrust-peer\site\agent-mcp.json
+  - C:\Users\raven\Documents\黑客松任務\AgentTrust\agenttrust\apps\agenttrust-peer\site\.well-known\nsdeploy.json
+  - C:\Users\raven\Documents\黑客松任務\AgentTrust\agenttrust\apps\agenttrust-peer\site\.well-known\nsdeploy-agent.json
+  - C:\Users\raven\Documents\黑客松任務\AgentTrust\agenttrust\apps\agenttrust-peer\site\bridge\action-bridge.html
+  - C:\Users\raven\Documents\黑客松任務\AgentTrust\agenttrust\apps\agenttrust-peer\site\bridge\agent-manifest.json
+site origin http://127.0.0.1:8700, peer origin http://localhost:8701

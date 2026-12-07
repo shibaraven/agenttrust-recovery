@@ -1,0 +1,17 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+docs/evidence/e2e-*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.codex/
+.agents/
+.aws/
+.venv/
+test-results/
+*.tsbuildinfo

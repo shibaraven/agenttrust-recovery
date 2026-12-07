@@ -1,0 +1,13 @@
+
+> agenttrust-web@1.1.0 build
+> tsc -b && vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 32 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.82 kB │ gzip:  0.47 kB
+dist/assets/index-BORE-2Ch.css    5.92 kB │ gzip:  1.94 kB
+dist/assets/index-Bg7zez_N.js   161.14 kB │ gzip: 51.51 kB
+✓ built in 557ms

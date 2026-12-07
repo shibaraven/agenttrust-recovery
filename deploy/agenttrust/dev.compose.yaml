@@ -1,0 +1,54 @@
+# Local demo only. Both ports bind to loopback; PostgreSQL is not published.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: local-demo-superuser
+      POSTGRES_DB: agenttrust
+    volumes: [devdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      retries: 30
+  migrate:
+    build: { context: ../.., dockerfile: deploy/agenttrust/Dockerfile.api }
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      PGHOST: db
+      PGDATABASE: agenttrust
+      PGUSER: postgres
+      PGPASSWORD: local-demo-superuser
+      AGENTTRUST_APP_PASSWORD: local-demo-app
+    command: ["python", "-m", "agenttrust_api.migrate_release"]
+  api:
+    build: { context: ../.., dockerfile: deploy/agenttrust/Dockerfile.api }
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8710"
+      AGENTTRUST_DSN: "host=db dbname=agenttrust user=agenttrust_app"
+      PGPASSWORD: local-demo-app
+      AGENTTRUST_ACTION_ORIGIN: http://127.0.0.1:8700
+      AGENTTRUST_CURSOR_SECRET: local-demo-only-persistent-cursor-secret
+      AGENTTRUST_SECURE_COOKIES: "0"
+      AGENTTRUST_FAULTS: "1"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8710/health/ready')"]
+      interval: 2s
+      retries: 30
+  web:
+    build:
+      context: ../..
+      dockerfile: deploy/agenttrust/Dockerfile.web
+      args:
+        SITE_ORIGIN: http://127.0.0.1:8700
+        PEER_ORIGIN: http://localhost:8701
+    depends_on: { api: { condition: service_healthy } }
+    ports: ["127.0.0.1:8700:8700", "127.0.0.1:8701:8701"]
+    volumes: ["./Caddyfile.dev:/etc/caddy/Caddyfile:ro"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8700/health/ready"]
+      interval: 2s
+      retries: 30
+volumes:
+  devdata: {}

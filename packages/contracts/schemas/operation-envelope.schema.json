@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Envelope",
+  "type": "object",
+  "required": ["operation_id", "proposal_revision", "action_digest", "lookup", "state", "version", "authority", "observed_at", "receipt"],
+  "properties": {
+    "contract_version": {"const": "1.1"},
+    "operation_id": {"type": "string", "format": "uuid"},
+    "proposal_revision": {"type": "integer", "const": 1},
+    "action_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "lookup": {"enum": ["FOUND", "NOT_FOUND"]},
+    "state": {"enum": ["PENDING", "COMMITTED", "TERMINAL_REJECTED", null]},
+    "version": {"type": ["integer", "null"]},
+    "authority": {"const": "primary"},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "receipt": {"anyOf": [{"$ref": "#/$defs/Receipt"}, {"type": "null"}]},
+    "proposal": {"$ref": "#/$defs/Proposal"},
+    "approval_status": {"enum": ["NONE", "ACTIVE", "EXPIRED", "REVOKED"]},
+    "approval": {"anyOf": [{"$ref": "#/$defs/Approval"}, {"type": "null"}]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "channel": {"type": "string"},
+    "policy_id": {"type": "string"}
+  },
+  "$defs": {
+    "OrderArguments": {
+      "type": "object", "required": ["item_id", "quantity", "unit_price_minor", "total_minor", "currency"],
+      "properties": {
+        "item_id": {"type": "string"}, "quantity": {"type": "integer"},
+        "unit_price_minor": {"type": "integer"}, "total_minor": {"type": "integer"}, "currency": {"type": "string"}
+      }
+    },
+    "Proposal": {
+      "type": "object", "required": ["action_origin", "action", "arguments"],
+      "properties": {"action_origin": {"type": "string"}, "action": {"type": "string"}, "arguments": {"$ref": "#/$defs/OrderArguments"}}
+    },
+    "Approval": {
+      "type": "object", "required": ["approval_id", "approved_at", "expires_at", "policy_id"],
+      "properties": {
+        "approval_id": {"type": "string", "format": "uuid"},
+        "approved_at": {"type": "string", "format": "date-time"},
+        "expires_at": {"type": "string", "format": "date-time"}, "policy_id": {"type": "string"}
+      }
+    },
+    "Receipt": {
+      "type": "object", "required": ["receipt_id", "operation_id", "proposal_revision", "action_digest", "state", "result", "decided_at"],
+      "properties": {
+        "receipt_id": {"type": "string", "format": "uuid"},
+        "operation_id": {"type": "string", "format": "uuid"},
+        "proposal_revision": {"type": "integer", "const": 1},
+        "action_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "state": {"enum": ["COMMITTED", "TERMINAL_REJECTED"]},
+        "decided_at": {"type": "string", "format": "date-time"},
+        "result": {
+          "type": "object",
+          "properties": {
+            "order_id": {"type": "string"}, "item_id": {"type": "string"}, "quantity": {"type": "integer"},
+            "total_minor": {"type": "integer"}, "currency": {"type": "string"}, "reason": {"type": "string"}
+          }
+        }
+      }
+    },
+    "ListItem": {
+      "type": "object", "required": ["operation_id", "created_at", "proposal_revision", "action_digest", "lookup", "state", "arguments", "receipt"],
+      "properties": {
+        "operation_id": {"type": "string", "format": "uuid"}, "created_at": {"type": "string"},
+        "proposal_revision": {"type": "integer", "const": 1}, "action_digest": {"type": "string"},
+        "lookup": {"enum": ["FOUND", "NOT_FOUND"]}, "state": {"enum": ["PENDING", "COMMITTED", "TERMINAL_REJECTED", null]},
+        "arguments": {"$ref": "#/$defs/OrderArguments"},
+        "receipt": {"anyOf": [{"$ref": "#/$defs/Receipt"}, {"type": "null"}]}
+      }
+    },
+    "Session": {
+      "type": "object", "required": ["tenant_id", "subject_id", "roles", "csrf_token", "faults_enabled"],
+      "properties": {
+        "tenant_id": {"type": "string"}, "subject_id": {"type": "string"}, "roles": {"type": "array", "items": {"type": "string"}},
+        "csrf_token": {"type": "string"}, "faults_enabled": {"type": "boolean"},
+        "expires_at": {"type": "string"}, "recovery_code": {"type": "string"},
+        "can_create_recovery_code": {"type": "boolean"}
+      }
+    }
+  }
+}

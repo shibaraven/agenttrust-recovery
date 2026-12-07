@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "agenttrust_recovery",
+      "front_man": "recovery_front",
+      "aliases": [
+        "agenttrust_recovery",
+        "recovery_front"
+      ],
+      "url": "agenttrust_recovery"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

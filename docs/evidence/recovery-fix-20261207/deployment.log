@@ -1,0 +1,162 @@
+api-1      | INFO:     Started server process [1]
+api-1      | INFO:     Waiting for application startup.
+api-1      | INFO:     Application startup complete.
+api-1      | INFO:     Uvicorn running on http://0.0.0.0:8710 (Press CTRL+C to quit)
+db-1       | The files belonging to this database system will be owned by user "postgres".
+api-1      | INFO:     127.0.0.1:48338 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:48346 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:48348 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:57192 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:57196 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:57202 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:57206 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:57214 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:38644 - "GET /health/ready HTTP/1.1" 200 OK
+migrate-1  | ['001_core.sql', '002_seed_and_role.sql', '003_recovery_identity.sql']
+api-1      | INFO:     127.0.0.1:38660 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:38676 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:38678 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:41838 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:41840 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:41850 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:41858 - "GET /health/ready HTTP/1.1" 200 OK
+db-1       | This user must also own the server process.
+db-1       | 
+db-1       | The database cluster will be initialized with locale "en_US.utf8".
+db-1       | The default database encoding has accordingly been set to "UTF8".
+db-1       | The default text search configuration will be set to "english".
+db-1       | 
+api-1      | INFO:     127.0.0.1:57310 - "GET /health/ready HTTP/1.1" 200 OK
+db-1       | Data page checksums are disabled.
+db-1       | 
+db-1       | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+db-1       | creating subdirectories ... ok
+db-1       | selecting dynamic shared memory implementation ... posix
+db-1       | selecting default max_connections ... 100
+db-1       | selecting default shared_buffers ... 128MB
+db-1       | selecting default time zone ... Etc/UTC
+db-1       | creating configuration files ... ok
+db-1       | running bootstrap script ... ok
+db-1       | performing post-bootstrap initialization ... ok
+db-1       | syncing data to disk ... ok
+api-1      | INFO:     127.0.0.1:57326 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:57332 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:57346 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:54696 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:54706 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:54714 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:54718 - "GET /health/ready HTTP/1.1" 200 OK
+db-1       | 
+api-1      | INFO:     127.0.0.1:39950 - "GET /health/ready HTTP/1.1" 200 OK
+db-1       | 
+db-1       | Success. You can now start the database server using:
+api-1      | INFO:     127.0.0.1:39956 - "GET /health/ready HTTP/1.1" 200 OK
+db-1       | 
+db-1       |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+api-1      | INFO:     127.0.0.1:39968 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:39982 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:39994 - "GET /health/ready HTTP/1.1" 200 OK
+db-1       | 
+db-1       | initdb: warning: enabling "trust" authentication for local connections
+db-1       | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+api-1      | INFO:     127.0.0.1:32888 - "GET /health/ready HTTP/1.1" 200 OK
+db-1       | waiting for server to start.....2026-12-07 04:34:36.923 UTC [70] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+db-1       | 2026-12-07 04:34:36.950 UTC [70] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1       | 2026-12-07 04:34:37.088 UTC [80] LOG:  database system was shut down at 2026-12-07 04:34:18 UTC
+db-1       | 2026-12-07 04:34:37.094 UTC [81] FATAL:  the database system is starting up
+db-1       | 2026-12-07 04:34:37.120 UTC [70] LOG:  database system is ready to accept connections
+api-1      | INFO:     127.0.0.1:32902 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:32914 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:32916 - "GET /health/ready HTTP/1.1" 200 OK
+db-1       |  done
+api-1      | INFO:     127.0.0.1:43616 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:43622 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:43628 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:43644 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:43168 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:43172 - "GET /health/ready HTTP/1.1" 200 OK
+db-1       | server started
+db-1       | CREATE DATABASE
+api-1      | INFO:     127.0.0.1:43176 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:43192 - "GET /health/ready HTTP/1.1" 200 OK
+db-1       | 
+db-1       | 
+db-1       | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+db-1       | 
+db-1       | waiting for server to shut down...2026-12-07 04:34:37.894 UTC [70] LOG:  received fast shutdown request
+api-1      | INFO:     127.0.0.1:43200 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:48500 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:48508 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:48514 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:48522 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:59976 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:59992 - "GET /health/ready HTTP/1.1" 200 OK
+db-1       | .2026-12-07 04:34:37.908 UTC [70] LOG:  aborting any active transactions
+api-1      | INFO:     127.0.0.1:59994 - "GET /health/ready HTTP/1.1" 200 OK
+db-1       | 2026-12-07 04:34:37.910 UTC [70] LOG:  background worker "logical replication launcher" (PID 84) exited with exit code 1
+db-1       | 2026-12-07 04:34:37.910 UTC [78] LOG:  shutting down
+db-1       | 2026-12-07 04:34:37.925 UTC [78] LOG:  checkpoint starting: shutdown immediate
+api-1      | INFO:     127.0.0.1:60008 - "GET /health/ready HTTP/1.1" 200 OK
+db-1       | .2026-12-07 04:34:38.960 UTC [78] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.058 s, sync=0.948 s, total=1.050 s; sync files=301, longest=0.428 s, average=0.004 s; distance=4346 kB, estimate=4346 kB; lsn=0/1943060, redo lsn=0/1943060
+db-1       | 2026-12-07 04:34:38.966 UTC [70] LOG:  database system is shut down
+db-1       |  done
+db-1       | server stopped
+api-1      | INFO:     127.0.0.1:35768 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:35780 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:35784 - "GET /health/ready HTTP/1.1" 200 OK
+db-1       | 
+db-1       | PostgreSQL init process complete; ready for start up.
+db-1       | 
+db-1       | 2026-12-07 04:34:39.027 UTC [1] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+db-1       | 2026-12-07 04:34:39.031 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1       | 2026-12-07 04:34:39.032 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1       | 2026-12-07 04:34:39.457 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+api-1      | INFO:     127.0.0.1:35798 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:47660 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:47662 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:47676 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:47678 - "GET /health/ready HTTP/1.1" 200 OK
+db-1       | 2026-12-07 04:34:39.489 UTC [94] LOG:  database system was shut down at 2026-12-07 04:34:38 UTC
+db-1       | 2026-12-07 04:34:39.508 UTC [1] LOG:  database system is ready to accept connections
+api-1      | INFO:     127.0.0.1:47688 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:57280 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:57288 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:57302 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:57304 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:57990 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:57994 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:57998 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:58006 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:58010 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:37462 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:37466 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:37476 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:37488 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:56440 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:56442 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:56458 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:56462 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:56472 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:38000 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:38010 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:38022 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:38034 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:41842 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:41848 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:41854 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:41860 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:41872 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:57116 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:57126 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:57130 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:57146 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:48254 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:48268 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:48270 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:48280 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:55438 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:55448 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:55460 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:55464 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:55470 - "GET /health/ready HTTP/1.1" 200 OK
+api-1      | INFO:     127.0.0.1:54458 - "GET /health/ready HTTP/1.1" 200 OK

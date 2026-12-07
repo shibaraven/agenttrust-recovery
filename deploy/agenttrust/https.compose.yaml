@@ -1,0 +1,60 @@
+# Local two-origin HTTPS, no public DNS and no host trust-store changes.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: https-test-superuser
+      POSTGRES_DB: agenttrust
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      retries: 30
+  migrate:
+    build: { context: ../.., dockerfile: deploy/agenttrust/Dockerfile.api }
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      PGHOST: db
+      PGDATABASE: agenttrust
+      PGUSER: postgres
+      PGPASSWORD: https-test-superuser
+      AGENTTRUST_APP_PASSWORD: "https-test:@'app"
+    command: ["python", "-m", "agenttrust_api.migrate_release"]
+  api:
+    build: { context: ../.., dockerfile: deploy/agenttrust/Dockerfile.api }
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8710"
+      AGENTTRUST_DSN: "host=db dbname=agenttrust user=agenttrust_app"
+      PGPASSWORD: "https-test:@'app"
+      AGENTTRUST_ACTION_ORIGIN: https://agenttrust.localhost:8443
+      AGENTTRUST_CURSOR_SECRET: local-https-test-only-not-a-production-secret
+      AGENTTRUST_SECURE_COOKIES: "1"
+      AGENTTRUST_FAULTS: "1"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8710/health/ready')"]
+      interval: 2s
+      retries: 30
+  caddy:
+    build: { context: ../.., dockerfile: deploy/agenttrust/Dockerfile.web }
+    depends_on: { api: { condition: service_healthy } }
+    environment:
+      SITE_HOST: agenttrust.localhost:8443
+      PEER_HOST: directory.localhost:8443
+      TLS_CONFIG: tls internal
+    ports: ["127.0.0.1:8443:8443"]
+    volumes: [tlsdata:/data]
+  verify:
+    build: { context: ../.., dockerfile: deploy/agenttrust/Dockerfile.verify }
+    depends_on: [caddy]
+    profiles: [verify]
+    environment:
+      AGENTTRUST_EVIDENCE_DIR: /evidence
+      AGENTTRUST_HTTPS_ADDRESS: caddy
+      AGENTTRUST_HTTPS_CA: /caddy-data/caddy/pki/authorities/local/root.crt
+    volumes:
+      - tlsdata:/caddy-data:ro
+      - ../../test-results/https:/evidence
+    command: ["bash", "scripts/verify-https.sh"]
+volumes:
+  tlsdata: {}

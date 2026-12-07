@@ -1,0 +1,14 @@
+FROM node:22-bookworm-slim AS assets
+WORKDIR /work
+COPY apps/agenttrust-web/package*.json apps/agenttrust-web/
+RUN npm ci --ignore-scripts --no-audit --no-fund --prefix apps/agenttrust-web
+COPY . .
+ARG SITE_ORIGIN=https://agenttrust.localhost:8443
+ARG PEER_ORIGIN=https://directory.localhost:8443
+RUN node scripts/build-agents.mjs --site-origin "$SITE_ORIGIN" --peer-origin "$PEER_ORIGIN" \
+    && npm run build --prefix apps/agenttrust-web
+
+FROM caddy:2
+COPY deploy/agenttrust/Caddyfile /etc/caddy/Caddyfile
+COPY --from=assets /work/apps/agenttrust-web/dist /srv/site
+COPY --from=assets /work/apps/agenttrust-peer/site /srv/peer

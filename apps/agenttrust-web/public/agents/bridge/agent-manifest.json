@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "agenttrust_recovery"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

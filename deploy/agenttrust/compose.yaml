@@ -1,0 +1,64 @@
+# AgentTrust Recovery — independent release (Appendix B). Two public origins behind Caddy:
+#   SITE_HOST: website + same-origin /v1 API     PEER_HOST: Consumables Directory (peer)
+# Before `docker compose up`: build the static bundles for these origins:
+#   node scripts/build-agents.mjs --site-origin https://$SITE_HOST --peer-origin https://$PEER_HOST
+#   (cd apps/agenttrust-web && npm ci && npm run build)
+name: agenttrust
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${PG_SUPERUSER_PASSWORD:?set PG_SUPERUSER_PASSWORD}
+      POSTGRES_DB: agenttrust
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 20
+  migrate:
+    build: { context: ../.., dockerfile: deploy/agenttrust/Dockerfile.api }
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: agenttrust
+      PGUSER: postgres
+      PGPASSWORD: ${PG_SUPERUSER_PASSWORD}
+      AGENTTRUST_APP_PASSWORD: ${PG_APP_PASSWORD:?set PG_APP_PASSWORD}
+    command: ["python", "-m", "agenttrust_api.migrate_release"]
+    restart: "no"
+  api:
+    build: { context: ../.., dockerfile: deploy/agenttrust/Dockerfile.api }
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8710"
+      FORWARDED_ALLOW_IPS: "*"
+      AGENTTRUST_DSN: "host=db port=5432 dbname=agenttrust user=agenttrust_app"
+      PGPASSWORD: ${PG_APP_PASSWORD:?set PG_APP_PASSWORD}
+      AGENTTRUST_ACTION_ORIGIN: https://${SITE_HOST:?set SITE_HOST}
+      AGENTTRUST_CURSOR_SECRET: ${CURSOR_SECRET:?set CURSOR_SECRET}
+      AGENTTRUST_SECURE_COOKIES: "1"
+      AGENTTRUST_FAULTS: "1"            # fixed scenarios, sandbox tenants only
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8710/health/ready')"]
+      interval: 10s
+      retries: 6
+    restart: unless-stopped
+  caddy:
+    image: caddy:2
+    depends_on: [api]
+    ports: ["80:80", "443:443"]
+    environment:
+      SITE_HOST: ${SITE_HOST}
+      PEER_HOST: ${PEER_HOST:?set PEER_HOST}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../../apps/agenttrust-web/dist:/srv/site:ro
+      - ../../apps/agenttrust-peer/site:/srv/peer:ro
+      - caddydata:/data
+    restart: unless-stopped
+volumes:
+  dbdata: {}
+  caddydata: {}

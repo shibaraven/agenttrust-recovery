@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "consumables_directory",
+      "front_man": "directory_guide",
+      "aliases": [
+        "consumables_directory",
+        "directory_guide"
+      ],
+      "url": "consumables_directory"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

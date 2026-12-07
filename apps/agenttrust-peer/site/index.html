@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consumables Directory — public reference (demo peer site)</title>
+  <link rel="stylesheet" href="assistant.css">
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f7f8f6; color: #1d2a26; }
+    header { background: #2f5d50; color: #fff; padding: 20px 28px; }
+    main { max-width: 980px; margin: 0 auto; padding: 24px; display: grid; gap: 24px; }
+    table { border-collapse: collapse; width: 100%; background: #fff; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #dfe5e2; vertical-align: top; }
+    .note { color: #4b5d57; font-size: 14px; }
+    :root { --ns-primary: #2f5d50; --ns-accent: #24493f; }
+  </style>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Consumables Directory</h1>
+    <p>Public, synthetic reference data. Second demo origin for AgentTrust Recovery. No prices, orders or accounts.</p>
+  </header>
+  <main>
+    <section aria-labelledby="ref-heading">
+      <h2 id="ref-heading">Reference entries</h2>
+      <table id="reference-table">
+        <thead><tr><th>Item</th><th>Specification</th><th>Replacement</th><th>Storage</th></tr></thead>
+        <tbody id="reference-body"></tbody>
+      </table>
+    </section>
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the Consumables Directory</h2>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+      <p class="note">Other agent sites may load this site's published network and read the reference entries through its action bridge, after their visitor agrees.</p>
+    </section>
+  </main>
+  <script type="module">
+    import { DIRECTORY } from "./js/directory-data.js";
+    const body = document.querySelector("#reference-body");
+    for (const e of DIRECTORY) {
+      const tr = document.createElement("tr");
+      for (const v of [`${e.name} (${e.item_id})`, e.specification, e.replacement_interval, e.storage]) {
+        const td = document.createElement("td");
+        td.textContent = v;
+        tr.append(td);
+      }
+      body.append(tr);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+	auto_https off
+}
+http://:8700 {
+	encode gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http://localhost:8701; frame-src http://localhost:8701; worker-src 'self' blob:; base-uri 'none'; frame-ancestors 'none'"
+	}
+	@api path /v1/* /health/*
+	handle @api {
+		reverse_proxy api:8710
+	}
+	@public path /agents/*.json /agents/.well-known/* /agents/bridge/* /agents/runtime/*
+	header @public Access-Control-Allow-Origin "*"
+	handle {
+		root * /srv/site
+		try_files {path} /index.html
+		file_server
+	}
+}
+http://:8701 {
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+	}
+	@public path *.json /.well-known/* /bridge/* /runtime/* /js/*
+	header @public Access-Control-Allow-Origin "*"
+	root * /srv/peer
+	file_server
+}

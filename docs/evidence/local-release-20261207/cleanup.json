@@ -1,0 +1,18 @@
+[
+  {
+    "project": "agenttrust-https",
+    "remaining_containers": []
+  },
+  {
+    "project": "agenttrust-linux-ci",
+    "remaining_containers": []
+  },
+  {
+    "project": "agenttrust-ci",
+    "remaining_containers": []
+  },
+  {
+    "project": "agenttrust-dev",
+    "remaining_containers": []
+  }
+]

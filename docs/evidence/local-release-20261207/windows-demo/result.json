@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "started_at": "2026-12-07T05:33:02.443331+00:00",
+  "browser": "158.0.8127.89",
+  "readiness": {
+    "checked_at": "2026-12-07T14:33:48.3656405+09:00",
+    "healthy": true,
+    "checks": [
+      {
+        "name": "primary",
+        "url": "http://127.0.0.1:8700/health/ready",
+        "healthy": true,
+        "error": null
+      },
+      {
+        "name": "site",
+        "url": "http://127.0.0.1:8700/agents/agent-manifest.json",
+        "healthy": true,
+        "error": null
+      },
+      {
+        "name": "peer",
+        "url": "http://localhost:8701/agent-manifest.json",
+        "healthy": true,
+        "error": null
+      }
+    ]
+  },
+  "operation_id": "0435e014-4ec8-41d7-820a-aca5263077c6",
+  "receipt": {
+    "state": "COMMITTED",
+    "result": {
+      "item_id": "FILTER-01",
+      "currency": "JPY",
+      "order_id": "DEMO-10002",
+      "quantity": 2,
+      "total_minor": 3000
+    },
+    "decided_at": "2026-12-07T05:34:06.059Z",
+    "receipt_id": "a6258b21-c874-4afd-8e35-a526904f2f0a",
+    "operation_id": "0435e014-4ec8-41d7-820a-aca5263077c6",
+    "action_digest": "c7e0ba714e2f578727c8f1076601f14d7c267cc6a9ef6c7a83f0812b980f37a3",
+    "proposal_revision": 1
+  },
+  "same_receipt_after_restart": true,
+  "both_ports_closed_after_stop": true,
+  "llm": "NOT_USED",
+  "public_https": "NOT_RUN",
+  "finished_at": "2026-12-07T05:36:32.685901+00:00"
+}

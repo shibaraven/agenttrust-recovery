@@ -1,0 +1,35 @@
+# Disposable clean-database smoke test. No real credentials, ports or persistent volumes.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: smoke-superuser
+      POSTGRES_DB: agenttrust
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      retries: 30
+  migrate:
+    image: agenttrust-api:ci
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      PGHOST: db
+      PGDATABASE: agenttrust
+      PGUSER: postgres
+      PGPASSWORD: smoke-superuser
+      AGENTTRUST_APP_PASSWORD: "smoke:@quote'password"
+    command: ["python", "-m", "agenttrust_api.migrate_release"]
+  api:
+    image: agenttrust-api:ci
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8710"
+      AGENTTRUST_DSN: "host=db dbname=agenttrust user=agenttrust_app"
+      PGPASSWORD: "smoke:@quote'password"
+      AGENTTRUST_ACTION_ORIGIN: https://agenttrust.example
+      AGENTTRUST_CURSOR_SECRET: smoke-only-constant-secret-not-for-production
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8710/health/ready')"]
+      interval: 2s
+      retries: 30

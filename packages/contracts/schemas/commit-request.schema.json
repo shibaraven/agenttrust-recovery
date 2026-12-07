@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agenttrust.example/contracts/1.1/commit-request.schema.json",
+  "title": "CommitRequest",
+  "description": "SPEC v1.1 §6 and Appendix F §1. The approval context comes from the stored approval, never from this body.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["proposal_revision", "action_digest", "approval_id"],
+  "properties": {
+    "proposal_revision": {"type": "integer", "const": 1},
+    "action_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "approval_id": {"type": "string", "format": "uuid"}
+  }
+}

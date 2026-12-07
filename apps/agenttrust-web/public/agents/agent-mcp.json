@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "agenttrust_recovery",
+  "front_man": "recovery_front",
+  "available": false,
+  "reason": "Order operations stay on this origin behind session and CSRF checks; no public MCP facade."
+}

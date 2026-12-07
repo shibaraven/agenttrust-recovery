@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: trust
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      retries: 30
+  verify:
+    build: { context: ../.., dockerfile: deploy/agenttrust/Dockerfile.verify }
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      AGENTTRUST_TEST_PG: postgresql://postgres@db:5432
+      AGENTTRUST_RACE_ROUNDS: "100"
+      PGCONNECT_TIMEOUT: "5"
+      AGENTTRUST_EVIDENCE_DIR: /evidence
+      AGENTTRUST_RUN_ID: AT-LINUX-CI-LOCAL
+    volumes:
+      - ../../test-results/linux-ci:/evidence
+    command: ["python", "scripts/verify-linux.py"]

@@ -1,0 +1,146 @@
+openapi: 3.1.0
+info:
+  title: AgentTrust Recovery API
+  version: "1.1.0"
+  description: >
+    Contract 1.1 (SPEC v1.1 §6, Appendix F). Same-origin cookie session; operation writes need
+    X-CSRF-Token and X-Runtime-Request-Id. Bodies are parsed strictly before validation:
+    400 INVALID_JSON (duplicate keys, NaN/Infinity, non-integer numbers, >64 KiB, depth > 8),
+    422 SCHEMA_INVALID. All responses are Cache-Control: no-store.
+    X-AgentTrust-Identity optionally asserts the reviewed tenant:subject; a mismatch returns
+    409 SESSION_IDENTITY_CHANGED before any operation side effect. Authorization always uses the session.
+components:
+  securitySchemes:
+    session: { type: apiKey, in: cookie, name: at_session }
+  parameters:
+    ExpectedIdentity: { name: X-AgentTrust-Identity, in: header, required: false, schema: { type: string }, description: Optional assertion of the reviewed tenant and subject; a mismatch returns 409 without using the supplied identity for authorization. }
+    OperationId: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    RuntimeRequestId: { name: X-Runtime-Request-Id, in: header, required: true, schema: { type: string, minLength: 1, maxLength: 200 } }
+    Csrf: { name: X-CSRF-Token, in: header, required: true, schema: { type: string } }
+  schemas:
+    ProposeRequest: { $ref: "./schemas/propose-request.schema.json" }
+    ApproveRequest: { $ref: "./schemas/approve-request.schema.json" }
+    CommitRequest: { $ref: "./schemas/commit-request.schema.json" }
+    VoidRequest: { $ref: "./schemas/void-request.schema.json" }
+    Receipt: { $ref: "./schemas/operation-envelope.schema.json#/$defs/Receipt" }
+    Envelope: { $ref: "./schemas/operation-envelope.schema.json" }
+    Session: { $ref: "./schemas/operation-envelope.schema.json#/$defs/Session" }
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: { type: object, required: [code, message], properties: { code: { type: string }, message: { type: string } } }
+        envelope: { $ref: "#/components/schemas/Envelope" }
+        observation: { const: UNKNOWN }
+security: [{ session: [] }]
+paths:
+  /v1/operations:
+    parameters: [{ $ref: "#/components/parameters/ExpectedIdentity" }]
+    post:
+      summary: Propose (immutable; server prices it)
+      parameters: [{ $ref: "#/components/parameters/Csrf" }, { $ref: "#/components/parameters/RuntimeRequestId" }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/ProposeRequest" } } } }
+      responses:
+        "201": { description: New proposal, content: { application/json: { schema: { $ref: "#/components/schemas/Envelope" } } } }
+        "200": { description: Same ID and input — original proposal and current state }
+        "409": { description: PROPOSAL_CONFLICT or RUNTIME_INVOCATION_CONFLICT }
+    get:
+      summary: List own operations (keyset)
+      parameters:
+        - { name: scope, in: query, schema: { const: mine } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 50 } }
+        - { name: cursor, in: query, schema: { type: string } }
+      responses: { "200": { description: Page of operations with next_cursor } }
+  /v1/operations/{id}:
+    parameters: [{ $ref: "#/components/parameters/ExpectedIdentity" }]
+    get:
+      summary: Authoritative status from the primary
+      parameters: [{ $ref: "#/components/parameters/OperationId" }]
+      responses:
+        "200": { description: FOUND or NOT_FOUND (not a failure), content: { application/json: { schema: { $ref: "#/components/schemas/Envelope" } } } }
+        "404": { description: OBJECT_NOT_AVAILABLE (same for foreign and missing) }
+        "503": { description: Unknown; never a business outcome }
+  /v1/operations/{id}/approve:
+    parameters: [{ $ref: "#/components/parameters/ExpectedIdentity" }]
+    post:
+      parameters: [{ $ref: "#/components/parameters/OperationId" }, { $ref: "#/components/parameters/Csrf" }, { $ref: "#/components/parameters/RuntimeRequestId" }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/ApproveRequest" } } } }
+      responses:
+        "201": { description: New approval (policy browser-order-v1.1, 300 s) }
+        "200": { description: Identical replay — same approval_id and expiry }
+        "409": { description: "APPROVAL_CONTEXT_CONFLICT, APPROVAL_NOT_RENEWABLE, CHANNEL_CONTEXT_MISMATCH, DIGEST_MISMATCH, OPERATION_TERMINAL (+ envelope)" }
+  /v1/operations/{id}/commit:
+    parameters: [{ $ref: "#/components/parameters/ExpectedIdentity" }]
+    post:
+      parameters: [{ $ref: "#/components/parameters/OperationId" }, { $ref: "#/components/parameters/Csrf" }, { $ref: "#/components/parameters/RuntimeRequestId" }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/CommitRequest" } } } }
+      responses:
+        "200": { description: COMMITTED or TERMINAL_REJECTED receipt; replays return the original }
+        "409": { description: APPROVAL_REQUIRED, APPROVAL_MISMATCH, APPROVAL_CONTEXT_CONFLICT, DIGEST_MISMATCH }
+        "503": { description: OPERATION_INCONSISTENT or unknown }
+  /v1/operations/{id}/void:
+    parameters: [{ $ref: "#/components/parameters/ExpectedIdentity" }]
+    post:
+      parameters: [{ $ref: "#/components/parameters/OperationId" }, { $ref: "#/components/parameters/Csrf" }, { $ref: "#/components/parameters/RuntimeRequestId" }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/VoidRequest" } } } }
+      responses:
+        "200": { description: Original terminal receipt or new USER_CANCEL rejection }
+        "404": { description: No guard row — nothing claimed }
+        "503": { description: OPERATION_INCONSISTENT (order without terminal state) or unknown }
+
+  /v1/session:
+    get:
+      summary: Current authenticated identity and CSRF token
+      responses: { "200": { description: Session }, "401": { description: Session expired or absent } }
+  /v1/session/demo:
+    post:
+      summary: Explicitly create a new isolated sandbox (X-AgentTrust-Session header must equal 1)
+      security: []
+      description: Returns a recovery code once; also sets an HttpOnly SameSite Strict recovery cookie. An Origin header, when present, must match this site.
+      responses: { "200": { description: New session plus recovery_code }, "403": { description: Session intent rejected } }
+  /v1/session/resume:
+    post:
+      summary: Restore the same identity using the recovery cookie
+      security: []
+      description: X-AgentTrust-Session must equal 1; never creates a new tenant on failure.
+      responses: { "200": { description: Renewed session }, "401": { description: Recovery code required } }
+  /v1/session/restore:
+    post:
+      summary: Restore the original sandbox using its recovery code
+      security: []
+      description: X-AgentTrust-Session must equal 1. Code is stored as a SHA-256 hash, never in operation logs.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [recovery_code]
+              properties: { recovery_code: { type: string, minLength: 40, maxLength: 100 } }
+      responses: { "200": { description: Restored same tenant and subject }, "401": { description: Invalid code } }
+  /v1/metrics:
+    get:
+      summary: Own-tenant counters and bounded latency samples
+      description: Requires ops:read. Per-process counters reset on restart; terminal convergence is computed from durable primary records.
+      responses: { "200": { description: Counters, P95 timing and terminal convergence } }
+  /health/ready:
+    get:
+      security: []
+      summary: Primary DB, migration, contract and deployed action manifest compatibility
+      responses: { "200": { description: Ready }, "503": { description: Unavailable or mismatched release } }
+
+  /v1/session/recovery-code:
+    post:
+      summary: Enroll a still-authenticated legacy sandbox owner without changing identity
+      description: Requires X-AgentTrust-Session equal to 1, current session CSRF, and the original unambiguous sandbox owner with requester and approver roles. Returns a code once; never replaces an existing code or renews an expired session.
+      parameters: [{ $ref: "#/components/parameters/Csrf" }, { $ref: "#/components/parameters/ExpectedIdentity" }]
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false }
+      responses:
+        "200": { description: New recovery_code and HttpOnly recovery cookie for the original owner }
+        "401": { description: Original session expired }
+        "403": { description: CSRF or enrollment eligibility rejected }
+        "409": { description: Recovery already enrolled or reviewed identity changed }

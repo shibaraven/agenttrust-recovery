@@ -1,0 +1,64 @@
+{
+  "brand": "Consumables Directory",
+  "networks": [
+    {
+      "name": "consumables_directory",
+      "front_man": "directory_guide",
+      "hocon": "./consumables_directory.network.json",
+      "description": "Public reference data for synthetic supplies: specifications, replacement intervals and storage.",
+      "tags": ["agentified-website", "reference"],
+      "sample_queries": [
+        "What is the replacement interval for FILTER-01?",
+        "How should LABEL-03 rolls be stored?",
+        "What is the specification of GLOVE-02?",
+        "What does FILTER-01 cost?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Shares one public read through its bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "consumables_directory",
+    "front_man": "directory_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#2f5d50" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "consumables_directory",
+        "front_man": "directory_guide",
+        "aliases": ["consumables_directory", "directory_guide"],
+        "url": "consumables_directory"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_reference"]
+  }
+}

@@ -1,0 +1,78 @@
+name: AgentTrust acceptance
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      AGENTTRUST_TEST_PG: postgresql://postgres@127.0.0.1:5433
+      AGENTTRUST_RACE_ROUNDS: "100"
+      AGENTTRUST_EVIDENCE_DIR: test-results
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p test-results
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/agenttrust-web/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            services/agenttrust-api/requirements.lock
+            tests/requirements.lock
+      - run: python -m pip install -r tests/requirements.lock
+      - run: sudo apt-get update && sudo apt-get install -y libatomic1
+      - run: python -m playwright install --with-deps chromium
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: apps/agenttrust-web
+      - run: mkdir -p test-results
+      - name: Run the shared Linux acceptance pipeline
+        run: python scripts/verify-linux.py
+      - name: Build production API from the locked dependencies
+        run: docker build -f deploy/agenttrust/Dockerfile.api -t agenttrust-api:ci .
+      - name: Clean deployment and migration smoke test
+        run: |
+          docker compose -p agenttrust-ci -f deploy/agenttrust/smoke.compose.yaml up -d --wait --wait-timeout 120
+          docker compose -p agenttrust-ci -f deploy/agenttrust/smoke.compose.yaml exec -T api python -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8710/health/ready').read().decode())" > test-results/deployment-ready.json
+      - name: Save deployment logs and remove disposable containers
+        if: always()
+        run: |
+          docker compose -p agenttrust-ci -f deploy/agenttrust/smoke.compose.yaml logs > test-results/deployment.log 2>&1
+          docker compose -p agenttrust-ci -f deploy/agenttrust/smoke.compose.yaml down --volumes
+      - name: Verify both HTTPS origins with real certificate validation
+        run: |
+          docker compose -p agenttrust-https -f deploy/agenttrust/https.compose.yaml --profile verify build
+          docker compose -p agenttrust-https -f deploy/agenttrust/https.compose.yaml up -d --wait --wait-timeout 120 db migrate api caddy
+          docker compose -p agenttrust-https -f deploy/agenttrust/https.compose.yaml run --rm --no-deps verify
+      - name: Save HTTPS logs and clean disposable services
+        if: always()
+        run: |
+          mkdir -p test-results/https
+          docker compose -p agenttrust-https -f deploy/agenttrust/https.compose.yaml logs > test-results/https/services.log 2>&1
+          docker compose -p agenttrust-https -f deploy/agenttrust/https.compose.yaml down --volumes
+      - name: Record versions and evidence inventory
+        if: always()
+        run: python scripts/record-evidence.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agenttrust-acceptance-${{ github.run_id }}
+          path: test-results/
+          retention-days: 14

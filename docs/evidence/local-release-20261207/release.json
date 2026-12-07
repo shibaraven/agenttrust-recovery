@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "recorded_at_jst": "2026-12-07T14:37:39.947578+09:00",
+  "automated_tests": 110,
+  "suite_counts": {
+    "https/https-junit.xml": 2,
+    "linux-ci/backend-junit.xml": 64,
+    "linux-ci/e2e-junit.xml": 20,
+    "linux-ci/unit-junit.xml": 24
+  },
+  "windows_lifecycle": "PASS",
+  "production_smoke": "PASS",
+  "application_matches_linux_snapshot": true,
+  "source_delta": [
+    "scripts/verify-windows-demo.py"
+  ],
+  "hosted_ci": "NOT_RUN",
+  "public_https": "NOT_RUN",
+  "real_llm": "NOT_RUN",
+  "participant_video": "NOT_RUN",
+  "artifacts": {
+    "cleanup.json": "99d0fa17a109eac5ac81bd0bb2f73ba0fc02e6767f24176763ee9a7c6408c083",
+    "deployment/image-id.txt": "ce09fb73d95ba4f66a343610a7aa46c17b98e0bff55297b672f5cfb838244830",
+    "deployment/ready.json": "f738ad8ff4680b1ad25e3c83286aaf37050c9e207f79dae9a5c8dd01260e3af7",
+    "deployment/services.log": "6493ebcee7b1f6f527f96bbea144d74a93fcd0079c58fb5abd5b6e70ffd74b19",
+    "final-source-files.json": "15d597a140c372ba31c60301757c6d7ae40648394eb73432ffe4b160a59b4e14",
+    "https/caddy-version.txt": "3e10e9b2739a1f85ef42340c450eeac45c2df4258c20e95abc9c1f2a9e871fc5",
+    "https/https-browser.json": "b0a79b2219533532f1f4b1298f3cd83d50f3835bec061860975b2d6188afd4ee",
+    "https/https-junit.xml": "5ffc430da62d0ec7b6d970ea4d8770006e1884cd9dc3476fd5de23e9247300bf",
+    "https/https-readiness.json": "d381164dc3a29324c650c6fa2bd4bc56fcd762844987e7ef045ca26cf0a95918",
+    "https/postgres-version.txt": "58d9a82e53a1f05fe4956da6f0d10a7a89d0f407443a266b277d8b472bbb150a",
+    "https/run.json": "ff4f1fad441eb6921374c898c935304b9bf6a915d077c4dea5b85fc4231f0246",
+    "linux-ci/backend-final-state.json": "3f604c8aa9ed5245779e892997038200c8aecb1eeb74e9b13921f622465d5e7d",
+    "linux-ci/backend-junit.xml": "a3f4608968d282652e488784c9694b2505dda95b6ee930200fd204b59d16f8e8",
+    "linux-ci/backend.log": "c7986b5115867fca37d864fce814eb571f368cb56468fdf564da181544f0088a",
+    "linux-ci/bundle.log": "4e60ad72d5e7601309cb7ce9a80da7a700a9f59ecfb8a59a3318767a60b849d5",
+    "linux-ci/compatibility.log": "1fd76dcb9aefc6c67a80ae05bd4a0b33b58c217489104d0e3fb521ce4b962f49",
+    "linux-ci/contracts.log": "efc28b653ae6006b89b66c88661c3e02f589d91e670c7daf93391efc0f132828",
+    "linux-ci/e2e-junit.xml": "aaab1ca454e01b338dd7056499abe4df7c52cf06098f3c6a81d9710939680513",
+    "linux-ci/e2e.log": "940694e4f21ff52ad571055f952e971b16961b6b6c279063f979920dfa1c8f4f",
+    "linux-ci/evidence.json": "29c211fc0b65989a33d9acd7a898f38491ee2ed91a6d6f65dfa8ab25fcdab165",
+    "linux-ci/frontend.log": "2a50c6b4e7a8b75bc59c29e81d1783e83a8d79e17868fb57b3c5efe98c528244",
+    "linux-ci/pipeline.json": "e78a8bd108fcce32e1a8dd6ab411147147cddede01a9f3c1d4a578d6521a64f7",
+    "linux-ci/run.json": "681471718c4fe9def1c735d67fe010d0256b155d05ce8ff3112e71fa58286c85",
+    "linux-ci/source-files.json": "1cf6f4f0ff73dda202cda2f9dde8caaf90061c262903cafea27dbc28e7188b2e",
+    "linux-ci/status-latency.json": "27c9b7dbc0589eb154c62b95951d583dd1121c0ce030eaed776f2b2ac5e83e4b",
+    "linux-ci/unit-junit.xml": "17b86bc3343fda4aa48a216663c549d951642becd96207f8f11acff896f616b4",
+    "README.md": "ea157b748b196e457e0ba2ed88232748dea5234bed7ebdda02437a85abf3a765",
+    "windows-demo/result.json": "fc37c478848b04ffd5eaa6dc2fde0a0b9bf54a0c47b72f63572e6df3d194a52c"
+  }
+}

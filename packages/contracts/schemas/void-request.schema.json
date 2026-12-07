@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agenttrust.example/contracts/1.1/void-request.schema.json",
+  "title": "VoidRequest",
+  "description": "SPEC v1.1 §6 and Appendix F §1. Externally only USER_CANCEL is accepted.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["proposal_revision", "action_digest", "reason"],
+  "properties": {
+    "proposal_revision": {"type": "integer", "const": 1},
+    "action_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "reason": {"type": "string", "enum": ["USER_CANCEL"]}
+  }
+}

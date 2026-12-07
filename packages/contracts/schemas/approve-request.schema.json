@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agenttrust.example/contracts/1.1/approve-request.schema.json",
+  "title": "ApproveRequest",
+  "description": "SPEC v1.1 §6 and Appendix F §1. context is a closed union on kind; both branches reject extra fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["proposal_revision", "action_digest", "context"],
+  "properties": {
+    "proposal_revision": {"type": "integer", "const": 1},
+    "action_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "context": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "runtime_request_id"],
+          "properties": {
+            "kind": {"const": "browser_runtime"},
+            "runtime_request_id": {"type": "string", "minLength": 1, "maxLength": 200}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "call_id", "proposal_sequence", "connection_epoch", "confirmation_event_id"],
+          "properties": {
+            "kind": {"const": "voice_dtmf"},
+            "call_id": {"type": "string", "format": "uuid"},
+            "proposal_sequence": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+            "connection_epoch": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+            "confirmation_event_id": {"type": "string", "format": "uuid"}
+          }
+        }
+      ]
+    }
+  }
+}

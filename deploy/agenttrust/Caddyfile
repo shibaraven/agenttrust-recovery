@@ -1,0 +1,37 @@
+# HTTPS reverse proxy: the site and /v1 share one origin (no business CORS).
+# Only the public agent artifacts are readable cross-origin.
+{$SITE_HOST} {
+	{$TLS_CONFIG}
+	encode gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		Strict-Transport-Security "max-age=31536000"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https:; frame-src https://{$PEER_HOST}; worker-src 'self' blob:; base-uri 'none'; frame-ancestors 'none'"
+	}
+	@api path /v1/* /health/*
+	handle @api {
+		reverse_proxy api:8710
+	}
+	@public path /agents/*.json /agents/.well-known/* /agents/bridge/* /agents/runtime/*
+	header @public Access-Control-Allow-Origin "*"
+	handle {
+		root * /srv/site
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+{$PEER_HOST} {
+	{$TLS_CONFIG}
+	encode gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		Strict-Transport-Security "max-age=31536000"
+	}
+	@public path *.json /.well-known/* /bridge/* /runtime/* /js/*
+	header @public Access-Control-Allow-Origin "*"
+	root * /srv/peer
+	file_server
+}

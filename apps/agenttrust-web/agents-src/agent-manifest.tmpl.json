@@ -1,0 +1,92 @@
+{
+  "brand": "AgentTrust Recovery",
+  "networks": [
+    {
+      "name": "agenttrust_recovery",
+      "front_man": "recovery_front",
+      "hocon": "./agenttrust_recovery.network.json",
+      "description": "Order demo supplies with an exact, confirmed proposal, and find out what really happened to an interrupted operation.",
+      "tags": [
+        "agentified-website",
+        "trusted-operations",
+        "recovery"
+      ],
+      "sample_queries": [
+        "How much are 2 FILTER-01 cartridges?",
+        "Save a proposal for 2 FILTER-01 and submit it.",
+        "My page reloaded during checkout. What happened to my last order?",
+        "Cancel my pending operation.",
+        "What is the recommended replacement interval for FILTER-01?",
+        "Refund my order to my credit card."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "__PEER_ORIGIN__"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the Consumables Directory in allowed_peers, after the visitor agrees, plus page-local actions. Order writes are local-only and never shared with peers."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agenttrust_recovery",
+    "front_man": "recovery_front",
+    "available": false,
+    "reason": "Order operations stay on this origin behind session and CSRF checks; no public MCP facade."
+  },
+  "theme": {
+    "primary": "#7a5a00"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agenttrust_recovery",
+        "front_man": "recovery_front",
+        "aliases": [
+          "agenttrust_recovery",
+          "recovery_front"
+        ],
+        "url": "agenttrust_recovery"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "registryVersion": "agenttrust-actions-1.2.0",
+    "contractVersion": "1.1",
+    "agentPermissions": {
+      "recovery_front": ["order_preview", "operation_list", "operation_status", "operation_propose", "operation_approve_commit", "operation_void"],
+      "receipt_verifier": ["operation_list", "operation_status"]
+    },
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "order_preview",
+      "operation_list",
+      "operation_status",
+      "operation_propose",
+      "operation_approve_commit",
+      "operation_void"
+    ]
+  }
+}
