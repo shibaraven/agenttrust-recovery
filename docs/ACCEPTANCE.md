@@ -3,19 +3,20 @@
 Status is **PASS** only where a recorded run exists. Everything else stays **NOT_RUN** or
 **PARTIAL** with the reason. Evidence files are in `docs/evidence/`.
 
-- Acceptance date: **2026-12-07 (JST)**. Latest evidence: [hosted GitHub CI](evidence/github-ci-20261207/README.md). Earlier [local acceptance](evidence/local-release-20261207/README.md) remains the source for Windows lifecycle and local performance results.
+- Acceptance date: **2026-12-07 (JST)**. Latest evidence: [public deployment preparation / hosted CI](evidence/public-deployment-prep-20261207/README.md). Earlier [local acceptance](evidence/local-release-20261207/README.md) remains the source for Windows lifecycle and local performance results.
 - Public source: [shibaraven/agenttrust-recovery](https://github.com/shibaraven/agenttrust-recovery), branch `main`.
-- Hosted GitHub Actions: **PASS**, [run #2 / 47764532247](https://github.com/shibaraven/agenttrust-recovery/actions/runs/47764532247), tested commit `aff4735ed78c872d1c7bedae1245d58a10a68296`. **110 tests passed**, zero failures/skips; production-image deployment, both local TLS origins, log collection, cleanup and artifact upload all succeeded.
+- Hosted GitHub Actions: **PASS**, [run #4 / 47769823810](https://github.com/shibaraven/agenttrust-recovery/actions/runs/47769823810), tested commit `ddd821e54328cedf1b17126dd5a91c1092d1dde5`. **137 tests passed**, zero failures/skips; production Compose validation, production-image deployment, both local TLS origins, log collection, cleanup and artifact upload all succeeded. The earlier [110-test run](evidence/github-ci-20261207/README.md) remains archived.
 - Hosted environment: Ubuntu 24.04 GitHub runner, Python **3.12.16**, PostgreSQL **16.16**, Node **22.23.5**, Chromium **159.0.8154.6**, Playwright **1.65.3**. Provider responses are scripted; this is not a live LLM or public-domain deployment.
 - Local acceptance environment: Ubuntu 24.04 container on Docker Desktop/WSL2, Python **3.12.3**, PostgreSQL **16.16**, Node **22.23.5**; Chromium **159.0.8154.6**, Playwright **1.65.3**. Production API image uses Python 3.13.
 - Backend: **64 passed**, 0 failures, 0 skips; real HTTP and PostgreSQL, no database mocks.
 - Unit regressions: **24 passed**, 0 failures; runtime dispatch, receipt binding, identity, pagination and unknown-write protection.
 - Browser E2E: **20 passed**, 0 failures, 0 skips; scripted LLM, real runtime/API/database and two loopback origins.
-- Local two-origin HTTPS: **2 passed**, 0 failures, 0 skips (24.02 s), production Caddy **2.11.9** configuration. Total: **110 automated tests passed** (108 Linux pipeline + 2 HTTPS).
+- Deployment tooling: **27 passed**, including invalid/same-origin hosts, independent private secrets, overwrite protection, shell precedence, private/wrong DNS addresses, and honest failure reporting. Real Docker Compose interpolation also passed.
+- Local two-origin HTTPS: **2 passed**, 0 failures, 0 skips, production Caddy configuration. Total: **137 automated tests passed** (135 Linux pipeline + 2 HTTPS).
 - Race rounds: 100 per commit-first / void-first ordering plus 100 unordered races; 10 rounds of 20 simultaneous commits.
 - Status latency: 200 measured requests after 10 warmups; **P95 4.67 ms**, median 3.43 ms. Includes HTTP/authentication/primary query; excludes LLM. Local machine only, measured while other verification work was running.
 - Clean container deployment: **PASS**, PostgreSQL 16.16, Python 3.13 image, all three migrations, punctuation in app password, restricted role and deployed-manifest readiness. See `local-release-20261207/deployment/ready.json` and `deployment/image-id.txt`.
-- Windows lifecycle: **PASS**, actual Chrome 158.0.8127.89, no LLM key. Start → health → confirmed order → Stop → closed ports → Start → identical receipt → Stop. Named demo volume preserved. This is an additional lifecycle check, outside the 110 pytest/Node cases.
+- Windows lifecycle: **PASS**, actual Chrome 158.0.8127.89, no LLM key. Start → health → confirmed order → Stop → closed ports → Start → identical receipt → Stop. Named demo volume preserved. This is an additional historical lifecycle check, outside the 137 pytest/Node cases.
 - Linux CI rehearsal and hosted execution: **PASS**. Both invoke the shared pipeline; hosted CI additionally records its real Git commit, run ID and downloadable evidence.
 - Public HTTPS and real LLM: **NOT_RUN**. The submission is **not 100% accepted** until these and the actual video/public links are completed.
 - The earlier `recovery-fix-20261207/` Windows run (92 tests) and `docs/evidence/*.xml` remain historical evidence; they are superseded for current acceptance by this Linux/TLS run.
@@ -99,6 +100,7 @@ verification script; the local demonstration database is preserved across Stop/S
 | Readiness only advertised versions | Check actual primary, migrations, stored contract/registry and deployed manifest | Backend mismatch tests and clean container readiness |
 | Contract duplication | JSON Schema generates TypeScript types and strict Pydantic models | Generation check + frontend build + complete backend suite |
 | Missing repeatable CI/evidence | Locked dependencies, compatibility check, JUnit, traces, screenshots, final DB state, latency and source/version inventory | `.github/workflows/ci.yml`, `scripts/record-evidence.py` |
+| Public Compose required manually built host assets | Build both bundles inside Docker with actual HTTPS origins; persist DB/certificates and wait for healthy API; add private configuration generation, DNS checks and read-only public verification | 27 deployment tests plus real Compose validation in [run #4](evidence/public-deployment-prep-20261207/README.md); actual public deployment remains NOT_RUN |
 | Hosted CI could not save HTTPS service logs | Runner creates the evidence bind-mount directory before Docker; EXIT traps guarantee cleanup even when log collection fails | Run #1 failed only at log collection; run #2 passed every workflow step. [Failure and fix](evidence/github-ci-20261207/initial-failure.json) |
 | Windows runtime failed to load | Explicit JS MIME for `.js`/`.mjs` in static server | Real Chrome suite on Windows |
 | Two first tabs created different identities | A cross-tab session Web Lock serializes metadata/resume/create; storage events invalidate stale sessions | `test_two_first_tabs_share_one_initial_sandbox` |

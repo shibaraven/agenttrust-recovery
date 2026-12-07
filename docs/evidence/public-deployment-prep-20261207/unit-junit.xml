@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="verifier gets only reads; a forged write dispatch is denied before execution" time="0.004009" classname="test"/>
+	<testcase name="accepts a bound COMMITTED receipt" time="0.001813" classname="test"/>
+	<testcase name="accepts a bound TERMINAL_REJECTED receipt" time="0.000194" classname="test"/>
+	<testcase name="rejects inconsistent missing receipt" time="0.000222" classname="test"/>
+	<testcase name="rejects inconsistent receipt revision" time="0.000356" classname="test"/>
+	<testcase name="rejects inconsistent receipt state" time="0.000242" classname="test"/>
+	<testcase name="rejects inconsistent receipt ID" time="0.000684" classname="test"/>
+	<testcase name="rejects inconsistent receipt operation" time="0.000177" classname="test"/>
+	<testcase name="rejects inconsistent receipt digest" time="0.000235" classname="test"/>
+	<testcase name="rejects inconsistent amount" time="0.000318" classname="test"/>
+	<testcase name="rejects inconsistent currency" time="0.000111" classname="test"/>
+	<testcase name="rejects inconsistent item" time="0.000082" classname="test"/>
+	<testcase name="all pages are read, including a pending operation older than 100 results" time="0.001179" classname="test"/>
+	<testcase name="a failed second page cannot authorize a new proposal" time="0.000234" classname="test"/>
+	<testcase name="unresolved local IDs are never evicted and cannot cross identities" time="0.002448" classname="test"/>
+	<testcase name="401 without a recovery cookie requires sign-in and never creates a new tenant" time="0.017340" classname="test"/>
+	<testcase name="a fresh proposal is refused while an earlier one is pending" time="0.000539" classname="test"/>
+	<testcase name="two concurrent new proposals allocate only one ID when the first is unknown" time="0.000397" classname="test"/>
+	<testcase name="same-ID resend reads an already committed result without sending any write" time="0.000415" classname="test"/>
+	<testcase name="approval binding mismatch stops before commit" time="0.000287" classname="test"/>
+	<testcase name="an already aborted runtime invocation cannot send a write" time="0.000255" classname="test"/>
+	<testcase name="a malformed 200 list is unavailable, never a complete empty list" time="0.000137" classname="test"/>
+	<testcase name="a late read response is discarded after the identity changes" time="0.001386" classname="test"/>
+	<testcase name="confirmation for an old identity cannot send a write using a new session" time="0.000356" classname="test"/>
+	<!-- tests 24 -->
+	<!-- suites 0 -->
+	<!-- pass 24 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 103.882629 -->
+</testsuites>

@@ -135,8 +135,9 @@ request to the reviewed identity and rejects a mismatch before side effects.
 
 ## Evidence and compatibility
 
-Hosted execution is recorded in [github-ci-20261207](evidence/github-ci-20261207/README.md),
-including all 110 test cases, production deployment and TLS verification. Pushes and pull
+Latest hosted execution is recorded in [public-deployment-prep-20261207](evidence/public-deployment-prep-20261207/README.md),
+including all 137 test cases, production Compose validation, clean API deployment and local
+TLS verification. The earlier 110-test run remains archived. Pushes and pull
 requests run `.github/workflows/ci.yml`; the manual workflow trigger is also available.
 The README badge links to current workflow status.
 

@@ -1,0 +1,1 @@
+Production Compose: PASS (real origins, isolated DB/API, persistent data, build and startup order)

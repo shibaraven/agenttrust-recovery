@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "run_id": 47769823810,
+  "url": "https://github.com/shibaraven/agenttrust-recovery/actions/runs/47769823810",
+  "head_sha": "ddd821e54328cedf1b17126dd5a91c1092d1dde5",
+  "automated_tests": 137,
+  "suite_counts": {
+    "backend-junit.xml": 64,
+    "unit-junit.xml": 24,
+    "e2e-junit.xml": 20,
+    "deploy-junit.xml": 27,
+    "https/https-junit.xml": 2
+  },
+  "production_compose_validation": "PASS",
+  "clean_api_deployment": "PASS",
+  "local_https": "PASS",
+  "cleanup": "PASS",
+  "python": "3.12.16",
+  "node": "v22.23.5",
+  "postgresql": "16.16 (Debian 16.16-1.pgdg13+1)",
+  "chromium": "159.0.8154.6",
+  "playwright": "1.65.3",
+  "source_sha256": "454f9f92df093412e4dbb66402b5bbf73e111a3b2c9058035188bf0d9d7b1ff5",
+  "public_https": "NOT_RUN",
+  "real_llm": "NOT_RUN",
+  "participant_video": "NOT_RUN",
+  "artifacts": {
+    "artifacts.json": "719b26ce89be71b66e0be48692010de34da7e18846a11fa6eca29af433a751d7",
+    "backend-junit.xml": "1515f8c8993ec213bf1355117eb8995bbe880da155ddcc8cf2f88a5cfc51ccb5",
+    "deploy-junit.xml": "223e639527b6b28514fa811e716f3761b0dc2859dd0b34c9384319a6642b54fa",
+    "deployment-ready.json": "0785cfe3391a0c3a3ce2c20c7a9120c0a2b52acf871545b78d19ca13fdcf0273",
+    "e2e-junit.xml": "c3ade7dd66d1f7c428e6364168f9ca676cd54747b54cd60b722b6cf535c82da5",
+    "evidence.json": "28e6efcb3494b76ce392a5087ae0533589bb1d9fde19a8ff7d1df7bab0a2d9a6",
+    "https/https-browser.json": "92e9e4042e0c23b9e50cecb1658ef97ba112a79b7f5f90551af46cbf95eed578",
+    "https/https-junit.xml": "0b904cb608cb68bf2e292dd5229edc2ea8d2fd22a8d7005dadfb9f692c78a54b",
+    "https/https-readiness.json": "7c111f116a65019e9e3f150244b61e8ffa4af33cb717410e805d67fad933bb6a",
+    "pipeline.json": "0a4b471082b6e7632c68ca506f89ae2e509148c40dedb2b7dc5834f2445175cd",
+    "production-compose.txt": "dba211d8327eed0b57d618ef47f50f3176e12b79c1797cdcb03ccc43e1141439",
+    "run.json": "21c8a13281e7d12fb8bcc8d3fefadbd1deb6561c9c8a0a64ceeb05576564d3d3",
+    "status-latency.json": "59b6b634d126fa476650adca3bb5a71995600bbff1a2ad0d11bb23a7b816b89a",
+    "unit-junit.xml": "6bb8eae955e733036f80ab3e6ebbf0f67e781122af44ac240f928e042e11d221"
+  }
+}

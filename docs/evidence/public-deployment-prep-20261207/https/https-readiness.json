@@ -1,0 +1,29 @@
+{
+  "tls_chain_verified": true,
+  "untrusted_ca_rejected": true,
+  "wrong_hostname_rejected": true,
+  "ready": {
+    "status": "ready",
+    "db": "primary",
+    "migration": "003_recovery_identity.sql",
+    "expected_migration": "003_recovery_identity.sql",
+    "contract_version": "1.1",
+    "action_registry": "agenttrust-actions-1.2.0",
+    "bundle_compatible": true
+  },
+  "headers": {
+    "Alt-Svc": "h3=\":8443\"; ma=2592000",
+    "Cache-Control": "no-store",
+    "Content-Length": "217",
+    "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https:; frame-src https://directory.localhost:8443; worker-src 'self' blob:; base-uri 'none'; frame-ancestors 'none'",
+    "Content-Type": "application/json",
+    "Date": "Mon, 07 Dec 2026 07:15:45 GMT",
+    "Referrer-Policy": "no-referrer",
+    "Server": "uvicorn",
+    "Strict-Transport-Security": "max-age=31536000",
+    "Via": "1.1 Caddy",
+    "X-Content-Type-Options": "nosniff",
+    "Connection": "close"
+  },
+  "business_cors": "absent"
+}

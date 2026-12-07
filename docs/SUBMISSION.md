@@ -40,7 +40,7 @@ the same permanent operation guard lock and update the local business record ato
 JSON Schemas generate TypeScript contracts and strict Python validation models. CI checks
 generated bundles and compatibility hashes, runs unit, real-database and browser tests,
 and performs a clean container deployment smoke test. Hosted GitHub Actions has passed
-110 tests plus deployment/TLS/cleanup checks. Exact commits, executed results and the
+137 tests plus production Compose/deployment/local TLS/cleanup checks. Exact commits, executed results and the
 initial CI issue and fix are recorded in [ACCEPTANCE.md](ACCEPTANCE.md).
 
 ## What we learned
@@ -63,6 +63,6 @@ different operation IDs.
 | Public AgentTrust HTTPS website | PENDING — domain/hosting not supplied |
 | Public directory HTTPS website | PENDING — separate origin required |
 | Public source repository | [shibaraven/agenttrust-recovery](https://github.com/shibaraven/agenttrust-recovery) |
-| Hosted CI | PASS — [verified GitHub Actions run](https://github.com/shibaraven/agenttrust-recovery/actions/runs/47764532247) |
+| Hosted CI | PASS — [verified GitHub Actions run](https://github.com/shibaraven/agenttrust-recovery/actions/runs/47769823810) |
 | Demo video | PENDING — use [DEMO_SCRIPT.md](DEMO_SCRIPT.md), record the verified deployment |
 | Real LLM run | PENDING — provider and authorized BYOK test needed |

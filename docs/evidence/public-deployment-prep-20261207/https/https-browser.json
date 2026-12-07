@@ -1,0 +1,28 @@
+{
+  "secure_context": true,
+  "browser_tls_verification": true,
+  "provider": "SCRIPTED",
+  "secure_httponly_strict_cookies": true,
+  "csrf_rejected": true,
+  "recovered_operation": "a4ccdab6-2d63-44a1-85ce-61e8bc5decd0",
+  "peer_requests": [
+    "https://directory.localhost:8443/agent-manifest.json",
+    "https://directory.localhost:8443/consumables_directory.network.json",
+    "https://directory.localhost:8443/links.json",
+    "https://directory.localhost:8443/bridge/action-bridge.html",
+    "https://directory.localhost:8443/runtime/action-bridge.js",
+    "https://directory.localhost:8443/runtime/action-transport.js",
+    "https://directory.localhost:8443/runtime/actions.js",
+    "https://directory.localhost:8443/runtime/form-actions.js",
+    "https://directory.localhost:8443/runtime/discovered-actions.js",
+    "https://directory.localhost:8443/runtime/web-crypto.js",
+    "https://directory.localhost:8443/runtime/trusted-types.js",
+    "https://directory.localhost:8443/bridge/agent-manifest.json",
+    "https://directory.localhost:8443/bridge/bridge-actions.js",
+    "https://directory.localhost:8443/js/directory-data.js",
+    "https://directory.localhost:8443/bridge/action-bridge.html",
+    "https://directory.localhost:8443/bridge/agent-manifest.json"
+  ],
+  "peer_received_credentials": false,
+  "csp_violations": []
+}
