@@ -68,6 +68,7 @@ Start opens both loopback sites and waits for primary readiness. Stop preserves 
 Use `.\scripts\Verify-AgentTrust.ps1` for isolated two-origin HTTPS acceptance followed
 by the full Linux CI rehearsal; those test databases are disposable and separate from the demo.
 See [deployment instructions](docs/DEPLOYMENT.md) and [recorded acceptance](docs/ACCEPTANCE.md).
+For public hosting, follow the [account, DNS and HTTPS checklist (繁體中文)](docs/PUBLIC_DEPLOYMENT_ZH-TW.md).
 
 For a native development environment:
 

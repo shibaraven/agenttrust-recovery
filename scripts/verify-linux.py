@@ -10,9 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(os.environ.get("AGENTTRUST_EVIDENCE_DIR", ROOT / "test-results/linux-ci")).resolve()
 OUT.mkdir(parents=True, exist_ok=True)
 os.environ["AGENTTRUST_EVIDENCE_DIR"] = str(OUT)
-for name in ("unit", "backend", "e2e"):
+for name in ("unit", "backend", "e2e", "deploy"):
     (OUT / f"{name}-junit.xml").unlink(missing_ok=True)
 steps = [
+    ("deploy", [sys.executable, "-m", "pytest", "tests/deploy", "-q", "--tb=short", f"--junitxml={OUT}/deploy-junit.xml"]),
     ("bundle", ["node", "scripts/build-agents.mjs", "--check"]),
     ("contracts", ["node", "scripts/generate-contracts.mjs", "--check"]),
     ("compatibility", ["node", "scripts/check-compatibility.mjs"]),

@@ -45,6 +45,8 @@ jobs:
         working-directory: apps/agenttrust-web
       - name: Run the shared Linux acceptance pipeline
         run: python scripts/verify-linux.py
+      - name: Validate the public deployment Compose configuration
+        run: python scripts/check-production-compose.py > test-results/production-compose.txt
       - name: Build production API from the locked dependencies
         run: docker build -f deploy/agenttrust/Dockerfile.api -t agenttrust-api:ci .
       - name: Clean deployment and migration smoke test

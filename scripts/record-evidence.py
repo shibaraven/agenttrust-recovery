@@ -32,7 +32,7 @@ def package_version(name):
         return "NOT_INSTALLED"
 
 suites = {}
-for name in ("backend", "e2e", "unit"):
+for name in ("backend", "e2e", "unit", "deploy"):
     path = OUT / f"{name}-junit.xml"
     if not path.exists():
         suites[name] = {"status": "NOT_RUN"}
@@ -57,7 +57,9 @@ for name in ("compatibility.lock.json", ".gitattributes", ".dockerignore"):
     tracked.append(ROOT / name)
 for folder in ("apps", "services", "packages", "scripts", "tests", "deploy", ".github"):
     for path in (ROOT / folder).rglob("*"):
-        if path.is_file() and path.suffix != ".tsbuildinfo" and not any(p in ("node_modules", "dist", "__pycache__", ".pytest_cache") for p in path.parts):
+        if (path.is_file() and path.suffix != ".tsbuildinfo"
+                and not (path.name == ".env" or path.name.startswith(".env.") and path.name != ".env.example")
+                and not any(p in ("node_modules", "dist", "__pycache__", ".pytest_cache") for p in path.parts)):
             tracked.append(path)
 source_digest = hashlib.sha256("".join(
     p.relative_to(ROOT).as_posix() + " " + normalized_hash(p) + "\n" for p in sorted(tracked)

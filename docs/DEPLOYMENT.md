@@ -90,24 +90,40 @@ application role, and readiness against the copied deployment manifest.
 
 ## Public release
 
-1. Supply two public DNS names, a Docker-capable host, and the intended BYOK router/model.
-2. Set `SITE_HOST`, `PEER_HOST`, `PG_SUPERUSER_PASSWORD`, `PG_APP_PASSWORD` and
-   a random persistent `CURSOR_SECRET` in the deployment environment. Never commit secrets.
-3. Build for the actual origins:
-   `node scripts/build-agents.mjs --site-origin https://SITE_HOST --peer-origin https://PEER_HOST`.
-   Replace the host placeholders, then run `npm run build --prefix apps/agenttrust-web`.
-4. Run `docker compose -f deploy/agenttrust/compose.yaml up -d --build` on the host.
-   The migration job must finish before the API starts. It reads credentials through libpq
-   environment variables and quotes the role password as a SQL literal.
-5. Check both TLS certificates, the website and peer manifests, partner consent and bridge,
-   CSP, `/health/ready`, secure cookies, and that business APIs expose no CORS permission.
+See the [Traditional Chinese deployment checklist](PUBLIC_DEPLOYMENT_ZH-TW.md) for
+account, billing, DNS and host prerequisites. The two hostnames may share one owned domain
+and one Linux host. Public deployment remains NOT_RUN until actual hostnames are supplied.
+
+1. Supply two public DNS names, a Docker Compose host with persistent storage, and a budget
+   before provisioning paid resources. Open TCP 80/443; keep PostgreSQL and API ports private.
+2. Run `python3 scripts/public_deploy.py init --site ACTUAL_SITE_HOST --peer ACTUAL_PEER_HOST`.
+   It creates the ignored `deploy/agenttrust/.env` with independent random credentials,
+   owner-only Unix permissions, and refuses overwrites. Save the file for future upgrades.
+3. Point both A/AAAA records at the host. Run
+   `python3 scripts/public_deploy.py check --dns --expected-ip SERVER_IP`,
+   then `python3 scripts/public_deploy.py up --expected-ip SERVER_IP`.
+   Repeat `--expected-ip` for every configured IPv4/IPv6 address. All answers must be
+   public and match the intended host. Shell variables cannot override the checked settings.
+4. Compose builds the API and both static bundles inside Docker using the actual HTTPS
+   origins. No host Node/build output is required. Migration completes before API startup;
+   Caddy waits for healthy API and persists certificates. The database also restarts with
+   Docker and persists data. Neither database nor API publishes a host port.
+5. After Caddy obtains certificates, run
+   `python3 scripts/public_deploy.py verify --site ACTUAL_SITE_HOST --peer ACTUAL_PEER_HOST`.
+   This uses system certificate trust, DNS and read-only HTTP checks; no TLS bypass.
+   It records HTTP redirects, HSTS/CSP, readiness, manifests, peer bridge and business API
+   isolation in `test-results/public-https/readiness.json`. Failures return nonzero and
+   INCOMPLETE. Complete the browser cookie/recovery/consent checks separately on these origins.
 6. Run the recovery storyboard with a real provider. Record its router/model, run time,
    request IDs, browser trace (redacted), observed receipts and final synthetic order counts.
 7. Record the two-minute video and fill the application/video links in SUBMISSION.md.
    The [source repository](https://github.com/shibaraven/agenttrust-recovery) is already public.
 
 The demo faults are intentionally enabled only for sandbox tenants. Existing data is
-preserved by forward migrations. Back up production data before upgrading. Older sandbox
+preserved by forward migrations. Back up production data and preserve the original secret
+file before upgrading; changing PostgreSQL initialization variables does not rotate an
+existing volume's superuser password. Never use `down --volumes` on the production project.
+Older sandbox
 sessions created before migration 003 have no recovery code: while the original session
 is active, use **Create recovery code** under **Keep or restore your sandbox**.
 Enrollment preserves the tenant, subject and operations. It requires the original
@@ -123,6 +139,12 @@ Hosted execution is recorded in [github-ci-20261207](evidence/github-ci-20261207
 including all 110 test cases, production deployment and TLS verification. Pushes and pull
 requests run `.github/workflows/ci.yml`; the manual workflow trigger is also available.
 The README badge links to current workflow status.
+
+The shared Linux pipeline also tests deployment settings, DNS boundaries, secret handling
+and failure reporting under `tests/deploy`. Hosted CI runs
+`scripts/check-production-compose.py` against Docker's real interpolation to check
+build origins, private DB/API ports, persistent volumes and service startup dependencies.
+Its temporary credentials are deleted and are not CI artifacts.
 
 CI creates `test-results/https` as the runner before it is mounted into Docker.
 The verifier needs root only inside its disposable container to install the local test CA;

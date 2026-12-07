@@ -114,6 +114,12 @@ specified refusal and consistency-alert behavior for those fixtures.
 
 ## Remaining release work
 
+Public deployment preparation now includes a self-contained production Compose build,
+private configuration generation, DNS-to-server checks and a read-only public HTTPS verifier.
+See [the deployment checklist](PUBLIC_DEPLOYMENT_ZH-TW.md). Host/account selection, a budget
+and actual DNS names are still required; no VM, paid service or DNS record has been created
+by this preparation. The verifier does not count browser recovery or a live LLM as passed.
+
 - Deploy and verify **two public HTTPS origins** and public bundle links. Local two-origin TLS exercises production CSP/CORS and cookies but does not establish public reachability.
 - Run the storyboard with a **real LLM provider** and record router/model/time, redacted trace and final receipts. Automated provider responses remain scripted.
 - Record the **two-minute participant-narrated video** and add actual public URLs to [SUBMISSION.md](SUBMISSION.md). English submission text and [the storyboard](DEMO_SCRIPT.md) are now drafted.
