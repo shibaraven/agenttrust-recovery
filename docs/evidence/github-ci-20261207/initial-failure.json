@@ -1,0 +1,14 @@
+{
+  "run_id": 47763683135,
+  "run_url": "https://github.com/shibaraven/agenttrust-recovery/actions/runs/47763683135",
+  "head_sha": "91268076eac4bbf13535128455b631ddd4ea4241",
+  "conclusion": "failure",
+  "job_id": 146443833316,
+  "failed_step": "Save HTTPS logs and clean disposable services",
+  "error": "test-results/https/services.log: Permission denied",
+  "test_pipeline": "success",
+  "https_tests": "success",
+  "production_deployment": "success",
+  "fix_commit": "aff4735ed78c872d1c7bedae1245d58a10a68296",
+  "fix": "Create the HTTPS bind-mount directory as the runner before Docker starts; use EXIT traps so log failures do not prevent disposable-container cleanup."
+}

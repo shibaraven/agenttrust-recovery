@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "run_id": 47764532247,
+  "url": "https://github.com/shibaraven/agenttrust-recovery/actions/runs/47764532247",
+  "head_sha": "aff4735ed78c872d1c7bedae1245d58a10a68296",
+  "automated_tests": 110,
+  "suite_counts": {
+    "backend-junit.xml": 64,
+    "unit-junit.xml": 24,
+    "e2e-junit.xml": 20,
+    "https/https-junit.xml": 2
+  },
+  "production_deployment": "PASS",
+  "local_https": "PASS",
+  "cleanup": "PASS",
+  "python": "3.12.16",
+  "node": "v22.23.5",
+  "postgresql": "16.16 (Debian 16.16-1.pgdg13+1)",
+  "chromium": "159.0.8154.6",
+  "playwright": "1.65.3",
+  "source_sha256": "d34132bd4f41b75bd4926a560de28c2c165dc3b1951b1f4ba0421e881cce80b7",
+  "public_https": "NOT_RUN",
+  "real_llm": "NOT_RUN",
+  "participant_video": "NOT_RUN",
+  "artifacts": {
+    "artifacts.json": "ac915cfd5cf06a5a585eab4abff87b5de7f0adbee2e9c24323758485b41b68a6",
+    "backend-junit.xml": "d24c40725c181f0e8d3af8b6e42ee7e411f024dc4d2306fb95c0697eadefc887",
+    "deployment-ready.json": "0785cfe3391a0c3a3ce2c20c7a9120c0a2b52acf871545b78d19ca13fdcf0273",
+    "e2e-junit.xml": "d5968f36e994e7077fc23a6ace5d12829340efcf9a0e2bd0b75b0b71313a42ab",
+    "evidence.json": "8753d311ec6cf9895b5df28ee7ccdba88f1896e30324d8ceddd1f8e349808554",
+    "https/https-browser.json": "38f3b6cfe3cdb15e9fa613adf01e399cb8ff5029b03fb55c221e6e5ef15abcca",
+    "https/https-junit.xml": "0e95cdcaaef46f495677b1c115b32dc8c3f014b5a71a473dea077c72d59ee9cb",
+    "https/https-readiness.json": "47d252246fd48c939d596496790c3f049ed3753e087a1c5245cc5cc1e5565220",
+    "initial-failure.json": "6d3d53f8e9d317f5e407369cc815b127089fd1822f58b293434dd82376026dd7",
+    "pipeline.json": "08361071572ae08e1f291ba9484b5d696608734af5b09ad0251bffd97f6f3e14",
+    "run.json": "95f75970c0ce13c034ee6845fc301da7fc92f1dfc4d52a81943c4dd6a405e703",
+    "status-latency.json": "c557d1d2ad3f4f0021bd7101fa87cd147c20eceb54005002d11df94ff3f7c1b4",
+    "unit-junit.xml": "5a721d4ec897a83ace65715d317f4a3e005ebae70a9d390c52db167c27ff722b"
+  }
+}

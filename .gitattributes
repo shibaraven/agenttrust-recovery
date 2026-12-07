@@ -2,3 +2,5 @@
 *.png binary
 *.pdf binary
 *.zip binary
+# Archived evidence hashes refer to exact downloaded/recorded bytes.
+docs/evidence/** -text

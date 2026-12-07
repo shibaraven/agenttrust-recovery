@@ -103,7 +103,8 @@ application role, and readiness against the copied deployment manifest.
    CSP, `/health/ready`, secure cookies, and that business APIs expose no CORS permission.
 6. Run the recovery storyboard with a real provider. Record its router/model, run time,
    request IDs, browser trace (redacted), observed receipts and final synthetic order counts.
-7. Record the two-minute video; publish the source and fill the actual links in SUBMISSION.md.
+7. Record the two-minute video and fill the application/video links in SUBMISSION.md.
+   The [source repository](https://github.com/shibaraven/agenttrust-recovery) is already public.
 
 The demo faults are intentionally enabled only for sandbox tenants. Existing data is
 preserved by forward migrations. Back up production data before upgrading. Older sandbox
@@ -118,10 +119,24 @@ request to the reviewed identity and rejects a mismatch before side effects.
 
 ## Evidence and compatibility
 
+Hosted execution is recorded in [github-ci-20261207](evidence/github-ci-20261207/README.md),
+including all 110 test cases, production deployment and TLS verification. Pushes and pull
+requests run `.github/workflows/ci.yml`; the manual workflow trigger is also available.
+The README badge links to current workflow status.
+
+CI creates `test-results/https` as the runner before it is mounted into Docker.
+The verifier needs root only inside its disposable container to install the local test CA;
+the runner retains ownership of the host evidence directory. Cleanup steps use EXIT traps
+so a log-collection failure cannot prevent container/volume teardown. Both ordinary
+deployment and HTTPS cleanup are included in the recorded passing run.
+
 CI stores JUnit, screenshots, Playwright traces, server logs, final synthetic DB state,
 latency samples, source hash and version inventory under `test-results/`. Traces may
 contain ephemeral test cookies/recovery codes; test databases are deleted. Never record a
 real provider key in a public artifact.
+
+Git does not normalize line endings inside `docs/evidence/`; archived byte hashes must
+remain identical after publication and cloning on another operating system.
 
 `third_party/agentify-website` remains pinned. The two served runtime copies include
 the deterministic action-permission extension in `scripts/runtime-policy.mjs`.

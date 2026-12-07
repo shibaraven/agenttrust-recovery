@@ -1,0 +1,7 @@
+{
+  "requests": 200,
+  "p95_ms": 4.703283000026204,
+  "median_ms": 4.308288500027402,
+  "target_ms": 500,
+  "includes": "HTTP, authentication, primary database; excludes LLM"
+}

@@ -128,8 +128,9 @@ python -m pytest tests/e2e -q
 
 PostgreSQL and built static assets are required. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
 for environment variables, Windows support, artifact collection and the clean deployment test.
-The GitHub Actions workflow is configured; this folder has no Git remote, so no hosted run
-has been triggered from it.
+Hosted GitHub Actions has [passed all 110 tests, deployment and HTTPS checks](https://github.com/shibaraven/agenttrust-recovery/actions/runs/47764532247).
+The [archived evidence](docs/evidence/github-ci-20261207/README.md) records the exact tested
+commit and the initial CI permission failure that was fixed before acceptance.
 
 Latest recorded results and the A01–A23 status: [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md).
 

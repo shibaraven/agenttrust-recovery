@@ -3,8 +3,11 @@
 Status is **PASS** only where a recorded run exists. Everything else stays **NOT_RUN** or
 **PARTIAL** with the reason. Evidence files are in `docs/evidence/`.
 
-- Acceptance date: **2026-12-07 (JST)**. Latest evidence: [local-release-20261207](evidence/local-release-20261207/README.md); Linux pipeline run ID `AT-LINUX-CI-LOCAL`. Full traces/screenshots remain in `test-results/linux-ci/browser/` and `test-results/https/`.
-- Current acceptance environment: Ubuntu 24.04 container on Docker Desktop/WSL2, Python **3.12.3**, PostgreSQL **16.16**, Node **22.23.5**; Chromium **159.0.8154.6**, Playwright **1.65.3**. Production API image uses Python 3.13.
+- Acceptance date: **2026-12-07 (JST)**. Latest evidence: [hosted GitHub CI](evidence/github-ci-20261207/README.md). Earlier [local acceptance](evidence/local-release-20261207/README.md) remains the source for Windows lifecycle and local performance results.
+- Public source: [shibaraven/agenttrust-recovery](https://github.com/shibaraven/agenttrust-recovery), branch `main`.
+- Hosted GitHub Actions: **PASS**, [run #2 / 47764532247](https://github.com/shibaraven/agenttrust-recovery/actions/runs/47764532247), tested commit `aff4735ed78c872d1c7bedae1245d58a10a68296`. **110 tests passed**, zero failures/skips; production-image deployment, both local TLS origins, log collection, cleanup and artifact upload all succeeded.
+- Hosted environment: Ubuntu 24.04 GitHub runner, Python **3.12.16**, PostgreSQL **16.16**, Node **22.23.5**, Chromium **159.0.8154.6**, Playwright **1.65.3**. Provider responses are scripted; this is not a live LLM or public-domain deployment.
+- Local acceptance environment: Ubuntu 24.04 container on Docker Desktop/WSL2, Python **3.12.3**, PostgreSQL **16.16**, Node **22.23.5**; Chromium **159.0.8154.6**, Playwright **1.65.3**. Production API image uses Python 3.13.
 - Backend: **64 passed**, 0 failures, 0 skips; real HTTP and PostgreSQL, no database mocks.
 - Unit regressions: **24 passed**, 0 failures; runtime dispatch, receipt binding, identity, pagination and unknown-write protection.
 - Browser E2E: **20 passed**, 0 failures, 0 skips; scripted LLM, real runtime/API/database and two loopback origins.
@@ -13,7 +16,7 @@ Status is **PASS** only where a recorded run exists. Everything else stays **NOT
 - Status latency: 200 measured requests after 10 warmups; **P95 4.67 ms**, median 3.43 ms. Includes HTTP/authentication/primary query; excludes LLM. Local machine only, measured while other verification work was running.
 - Clean container deployment: **PASS**, PostgreSQL 16.16, Python 3.13 image, all three migrations, punctuation in app password, restricted role and deployed-manifest readiness. See `local-release-20261207/deployment/ready.json` and `deployment/image-id.txt`.
 - Windows lifecycle: **PASS**, actual Chrome 158.0.8127.89, no LLM key. Start → health → confirmed order → Stop → closed ports → Start → identical receipt → Stop. Named demo volume preserved. This is an additional lifecycle check, outside the 110 pytest/Node cases.
-- Linux CI rehearsal: **PASS**, including generated bundles/contracts, compatibility, frontend build, all tests, production deployment and local HTTPS. GitHub Actions invokes the shared pipeline and includes container smoke/TLS checks; **hosted execution NOT_RUN** because this supplied folder has no Git metadata or remote.
+- Linux CI rehearsal and hosted execution: **PASS**. Both invoke the shared pipeline; hosted CI additionally records its real Git commit, run ID and downloadable evidence.
 - Public HTTPS and real LLM: **NOT_RUN**. The submission is **not 100% accepted** until these and the actual video/public links are completed.
 - The earlier `recovery-fix-20261207/` Windows run (92 tests) and `docs/evidence/*.xml` remain historical evidence; they are superseded for current acceptance by this Linux/TLS run.
 
@@ -80,7 +83,7 @@ verification script; the local demonstration database is preserved across Stop/S
 | AT-REC-01 | adapter recovery index + primary status + bound receipt; A02/A03/A23 | PASS locally |
 | AT-VOID-01 | permanent guard, commit/void serialization and immutable receipt; A04–A06/A11–A16 | PASS locally |
 | SH-AUTH-01 | cookie/CSRF, tenant+owner scope and runtime verifier permissions; A08/A17 | PASS for AgentTrust |
-| SH-OPEN-01 | locked dependencies, generated contracts, README and clean container start | PARTIAL — public source/deployment and hosted CI pending |
+| SH-OPEN-01 | locked dependencies, generated contracts, public source, hosted CI and clean container start | PARTIAL — source and hosted CI PASS; public application deployment pending |
 | VO-CALL-01 / VO-CORR-01 / VO-TKT-01 | separate Voice Ops release | NOT_IMPLEMENTED in this AgentTrust task |
 
 ## Priority gaps closed
@@ -96,6 +99,7 @@ verification script; the local demonstration database is preserved across Stop/S
 | Readiness only advertised versions | Check actual primary, migrations, stored contract/registry and deployed manifest | Backend mismatch tests and clean container readiness |
 | Contract duplication | JSON Schema generates TypeScript types and strict Pydantic models | Generation check + frontend build + complete backend suite |
 | Missing repeatable CI/evidence | Locked dependencies, compatibility check, JUnit, traces, screenshots, final DB state, latency and source/version inventory | `.github/workflows/ci.yml`, `scripts/record-evidence.py` |
+| Hosted CI could not save HTTPS service logs | Runner creates the evidence bind-mount directory before Docker; EXIT traps guarantee cleanup even when log collection fails | Run #1 failed only at log collection; run #2 passed every workflow step. [Failure and fix](evidence/github-ci-20261207/initial-failure.json) |
 | Windows runtime failed to load | Explicit JS MIME for `.js`/`.mjs` in static server | Real Chrome suite on Windows |
 | Two first tabs created different identities | A cross-tab session Web Lock serializes metadata/resume/create; storage events invalidate stale sessions | `test_two_first_tabs_share_one_initial_sandbox` |
 | Concurrent tabs allocated new proposals | Reviewed identity remains bound through the proposal lock and complete primary-list check | `test_two_real_tabs_confirm_proposals_but_only_one_id_is_sent` |
@@ -112,7 +116,6 @@ specified refusal and consistency-alert behavior for those fixtures.
 
 - Deploy and verify **two public HTTPS origins** and public bundle links. Local two-origin TLS exercises production CSP/CORS and cookies but does not establish public reachability.
 - Run the storyboard with a **real LLM provider** and record router/model/time, redacted trace and final receipts. Automated provider responses remain scripted.
-- Publish the source repository and execute the configured **hosted CI**. No remote was supplied and this folder has no `.git` metadata.
 - Record the **two-minute participant-narrated video** and add actual public URLs to [SUBMISSION.md](SUBMISSION.md). English submission text and [the storyboard](DEMO_SCRIPT.md) are now drafted.
 - Voice Ops directories are reserved scaffolding for a **separate release**; this work does not implement or certify Twilio/DTMF/voice acceptance.
 - Legacy pre-003 sandboxes can now enroll a recovery code while their original session is still active. An expired/lost legacy session with no recovery credential remains unrecoverable through this path.
